@@ -549,6 +549,15 @@
     "poster": "/jJxYFrbWhgK2FCjUDWZAkqlXX8.jpg",
     "match": "exact"
   },
+  "thanks-for-coming-2026": {
+    "tmdbId": 1670563,
+    "tmdbTitle": "Thanks for Coming",
+    "releaseDate": "2026-11-25",
+    "directors": ["Alain Cavalier"],
+    "backdrop": "/uxUwpYPlFSidyaF7g4NyZvpoksE.jpg",
+    "poster": "/sg8u5F3cTrDl6UM0InfbXwVlkeL.jpg",
+    "match": "letterboxd"
+  },
   "the-beloved-2026": {
     "tmdbId": 1074074,
     "tmdbTitle": "The Beloved",

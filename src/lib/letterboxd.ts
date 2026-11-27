@@ -154,10 +154,65 @@ export const latestReviews = (lists: Review[][], limit = 4) => {
     .slice(0, limit);
 };
 
+// A review from the feed in the shape of the data export, plus the TMDB id
+// Letterboxd gives for the film.
+export interface FeedReview extends ReviewSource {
+  watchedDate: string;
+  tmdbId: number | null;
+}
+
+const feedItems = (xml: string) =>
+  [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item = ""]) => item);
+
+// Review markup as the export writes it: line breaks as newlines, and only
+// the bold and italic tags that reviewHtml keeps.
+const exportMarkup = (html: string) =>
+  html
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<(?!\/?(?:b|i|em|strong)>)[^>]*>/gi, "")
+    .trim();
+
+export const parseFeedReviews = (xml: string): FeedReview[] =>
+  feedItems(xml)
+    .filter((item) => field(item, "guid").startsWith("letterboxd-review-"))
+    .map((item) => {
+      const description = field(item, "description");
+      const text = [...description.matchAll(/<p>([\s\S]*?)<\/p>/g)]
+        .map(([, paragraph = ""]) => paragraph)
+        .filter((paragraph) => !/<img\b/.test(paragraph));
+      const spoilers = text.some((paragraph) =>
+        /review may contain spoilers/i.test(paragraph),
+      );
+      const published = new Date(field(item, "pubDate"));
+      const watchedDate = field(item, "letterboxd:watchedDate");
+      const poster = description.match(/<img src="([^"]+)"/)?.[1];
+      const tmdbId = Number.parseInt(field(item, "tmdb:movieId"), 10);
+      return {
+        title: field(item, "letterboxd:filmTitle"),
+        year: field(item, "letterboxd:filmYear"),
+        rating: parseRating(field(item, "letterboxd:memberRating")),
+        date: Number.isNaN(published.valueOf())
+          ? watchedDate
+          : published.toISOString().slice(0, 10),
+        watchedDate,
+        url: field(item, "link"),
+        text: text
+          .filter(
+            (paragraph) =>
+              !/review may contain spoilers/i.test(paragraph) &&
+              !/^\s*(?:Re)?watched on\b/i.test(plainText(paragraph)),
+          )
+          .map(exportMarkup)
+          .join("\n\n"),
+        spoilers,
+        poster: poster ? smallPoster(decode(poster)) : null,
+        tmdbId: Number.isNaN(tmdbId) ? null : tmdbId,
+      };
+    })
+    .filter((review) => review.title);
+
 export const parseLetterboxdFeed = (xml: string, limit = 8) => {
-  const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(
-    ([, item = ""]) => item,
-  );
+  const items = feedItems(xml);
 
   const films: Film[] = items
     .map((item) => {
@@ -180,38 +235,7 @@ export const parseLetterboxdFeed = (xml: string, limit = 8) => {
     .sort((a, b) => b.watchedDate.localeCompare(a.watchedDate))
     .slice(0, limit);
 
-  const reviews = items
-    .filter((item) => field(item, "guid").startsWith("letterboxd-review-"))
-    .map((item) => {
-      const description = field(item, "description");
-      const text = [...description.matchAll(/<p>([\s\S]*?)<\/p>/g)]
-        .map(([, paragraph = ""]) => paragraph)
-        .filter((paragraph) => !/<img\b/.test(paragraph));
-      const spoilers = text.some((paragraph) =>
-        /review may contain spoilers/i.test(paragraph),
-      );
-      const published = new Date(field(item, "pubDate"));
-      const poster = description.match(/<img src="([^"]+)"/)?.[1];
-      return toReview({
-        title: field(item, "letterboxd:filmTitle"),
-        year: field(item, "letterboxd:filmYear"),
-        rating: parseRating(field(item, "letterboxd:memberRating")),
-        date: Number.isNaN(published.valueOf())
-          ? field(item, "letterboxd:watchedDate")
-          : published.toISOString().slice(0, 10),
-        url: field(item, "link"),
-        text: text
-          .filter(
-            (paragraph) =>
-              !/review may contain spoilers/i.test(paragraph) &&
-              !/^\s*(?:Re)?watched on\b/i.test(plainText(paragraph)),
-          )
-          .join("\n\n"),
-        spoilers,
-        poster: poster ? smallPoster(decode(poster)) : null,
-      });
-    })
-    .filter((review) => review.title);
+  const reviews = parseFeedReviews(xml).map(toReview);
 
   return { films, reviews: latestReviews([reviews]) };
 };

@@ -12,6 +12,10 @@
 // series, and run the script again. Manual entries are never searched again.
 // The same works for a film with no review, such as one a post links to with
 // its `film` frontmatter: add the entry under any key and run the script.
+// Reviews imported from the feed (npm run import:reviews -- --feed) arrive
+// with the TMDB id Letterboxd gives, as { "tmdbId": ..., "match": "letterboxd" },
+// and are never searched either.
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const token = process.env.TMDB_TOKEN;
@@ -117,22 +121,26 @@ const findMovie = async (title, year) => {
   return { movie: null, match: "none" };
 };
 
+// Entries whose TMDB id is known rather than searched for.
+const pinned = (film) =>
+  film?.match === "manual" || film?.match === "letterboxd";
+
 const report = [];
 for (const [key, film] of Object.entries(films)) {
-  if (film.match !== "manual" || !film.tmdbId) continue;
+  if (!pinned(film) || !film.tmdbId) continue;
   if (!refreshAll && film.backdrop !== undefined) continue;
   const { tmdbId, tmdbType } = film;
   films[key] = {
     tmdbId,
     ...(tmdbType ? { tmdbType } : {}),
     ...(await details(tmdbId, tmdbType ?? "movie")),
-    match: "manual",
+    match: film.match,
   };
 }
 
 for (const review of reviews) {
   const current = films[review.slug];
-  if (current?.match === "manual") continue;
+  if (pinned(current)) continue;
   if (current && !refreshAll) continue;
   const { movie, match } = await findMovie(review.title, review.year);
   films[review.slug] = movie
@@ -182,6 +190,11 @@ const sorted = Object.fromEntries(
     ]),
 );
 writeFileSync(filmsFile, `${JSON.stringify(sorted, null, 2)}\n`);
+// Formatted here rather than chained in package.json, where npm would hand
+// --all to Prettier.
+execFileSync("npx", ["prettier", "--write", filmsFile.pathname], {
+  stdio: "ignore",
+});
 
 const entries = Object.values(sorted);
 console.log(
