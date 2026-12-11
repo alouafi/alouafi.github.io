@@ -1,0 +1,67 @@
+---
+import Heart from "./Heart.astro";
+import { directedBy, loved, posterUrl } from "../lib/films";
+import { reviewHref, type Review, type ReviewSource } from "../lib/letterboxd";
+
+interface Props {
+  items: { source: ReviewSource; review: Review }[];
+  lang: "en" | "fr";
+  showLabels?: boolean;
+}
+
+const { items, lang, showLabels = false } = Astro.props;
+
+const splitTail = (text: string): [string, string] => {
+  const index = text.lastIndexOf(" ");
+  return index === -1
+    ? ["", text]
+    : [text.slice(0, index + 1), text.slice(index + 1)];
+};
+---
+
+<ol class="poster-grid">
+  {items.map(({ source, review }) => {
+    const poster = posterUrl(source.slug, "w342");
+    const director = directedBy(source.slug);
+    const label = showLabels ? review.label : null;
+    const isLoved = loved(source.rating);
+    const [head, tail] = splitTail(source.title);
+    return (
+      <li class="poster-tile" data-loved={isLoved ? "true" : undefined}>
+        <span class="poster-image">
+          {poster && (
+            <img
+              src={poster}
+              srcset={`${posterUrl(source.slug, "w185")} 185w, ${poster} 342w`}
+              sizes="(min-width: 60em) 12rem, 30vw"
+              alt=""
+              width="342"
+              height="513"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+        </span>
+        <a class="poster-title" href={reviewHref(review)}>
+          {isLoved ? (
+            <>
+              {head}
+              <span class="nowrap">
+                {tail}
+                <Heart {lang} />
+              </span>
+            </>
+          ) : (
+            source.title
+          )}
+        </a>
+        {(director || label) && (
+          <p class="poster-meta">
+            {director && <span>{director}</span>}
+            {label && <span>{label}</span>}
+          </p>
+        )}
+      </li>
+    );
+  })}
+</ol>

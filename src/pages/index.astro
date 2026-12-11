@@ -1,66 +1,107 @@
 ---
-import ArticleRows from "../components/ArticleRows.astro";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import ArticleCards from "../components/ArticleCards.astro";
+import backlog from "../data/letterboxd-reviews.json";
 import { profile } from "../data/profile";
+import BaseLayout from "../layouts/BaseLayout.astro";
 import { getPublishedPosts, topicHref } from "../lib/posts";
 
-const latest = (await getPublishedPosts()).slice(0, 5);
+const latest = (await getPublishedPosts()).slice(0, 4);
 ---
 
 <BaseLayout current="home">
   <main class="page" id="main">
-    <section class="intro" aria-labelledby="intro-title">
-      <h1 id="intro-title">Aïmen Louafi</h1>
-      <div class="intro-text">
-        <p class="intro-lead">
-          I’m an AI engineer at Mistral&nbsp;AI, and I write about{" "}
-          <a href={topicHref("cinema")}>cinema</a>.
-        </p>
-        <p>
-          I studied computer science and applied mathematics at Mines Paris, and
-          spent a year at the University of Tokyo. Besides films, I’m into
-          language learning, literature, and philosophy. I speak French,
-          English, and Japanese (JLPT N1), as well as a little Spanish.
-        </p>
-        <p class="actions">
-          <a class="btn btn-primary" href={topicHref("cinema")}>
-            Read my film criticism
-          </a>
-          <a class="btn btn-secondary" href="/cannes/">
-            See my Cannes Film Festival coverage
-          </a>
-        </p>
-        <p class="intro-links">
-          <a href={profile.links.linkedin} rel="me noreferrer">
-            LinkedIn
-          </a>
-          <a href={profile.links.github} rel="me noreferrer">
-            GitHub
-          </a>
-          <a href={profile.links.letterboxd} rel="me noreferrer">
-            Letterboxd
-          </a>
-        </p>
-      </div>
-      <img
-        class="portrait"
-        src={profile.portrait}
-        alt="Portrait of Aïmen Louafi"
-        width="512"
-        height="512"
-      />
+    <section class="opening" aria-labelledby="opening-title">
+      <h1 id="opening-title">
+        I’m an AI engineer at Mistral&nbsp;AI, and I write about cinema.
+      </h1>
+      <nav class="index-links" aria-label="Highlights">
+        <a href={topicHref("cinema")}>
+          <span>Film criticism</span>
+          <span class="index-meta">
+            <span class="arrow" aria-hidden="true">
+              →
+            </span>
+          </span>
+        </a>
+        <a href="/cannes/">
+          <span>Festival de Cannes</span>
+          <span class="index-meta">
+            2024–2026
+            <span class="arrow" aria-hidden="true">
+              →
+            </span>
+          </span>
+        </a>
+        <a href="/reviews/">
+          <span>Film reviews</span>
+          <span class="index-meta">
+            {backlog.length}
+            <span class="arrow" aria-hidden="true">
+              →
+            </span>
+          </span>
+        </a>
+      </nav>
     </section>
 
     <section class="section" aria-labelledby="recent-title">
       <header class="section-head">
         <h2 id="recent-title">Recent writing</h2>
       </header>
-      <ArticleRows posts={latest} lang="en" />
-      <p class="actions">
-        <a class="btn btn-primary" href={topicHref("cinema")}>
-          Read my film criticism
-        </a>
-      </p>
+      <ArticleCards posts={latest} lang="en" featured />
+    </section>
+
+    <section class="section about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <figure class="about-portrait">
+          <img
+            src={profile.portrait}
+            alt="Portrait of Aïmen Louafi"
+            width="512"
+            height="512"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <div class="about-body">
+          <div class="about-copy">
+            <h2 id="about-title">About</h2>
+            <p>
+              I studied computer science and applied mathematics at Mines Paris,
+              and spent a year at the University of Tokyo. Besides films, I’m
+              into language learning, literature, and philosophy. I speak
+              French, English, and Japanese (JLPT N1), as well as a little
+              Spanish.
+            </p>
+          </div>
+          <ul class="about-links">
+            <li>
+              <a href={profile.links.linkedin} rel="me noreferrer">
+                <span>LinkedIn</span>
+                <span class="arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={profile.links.github} rel="me noreferrer">
+                <span>GitHub</span>
+                <span class="arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={profile.links.letterboxd} rel="me noreferrer">
+                <span>Letterboxd</span>
+                <span class="arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
   </main>
 </BaseLayout>

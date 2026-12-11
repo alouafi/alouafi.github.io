@@ -1,11 +1,11 @@
 ---
-import ReviewRows from "../../components/ReviewRows.astro";
+import Heart from "../../components/Heart.astro";
+import ReviewGrid from "../../components/ReviewGrid.astro";
 import backlog from "../../data/letterboxd-reviews.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { loved, posterUrl } from "../../lib/films";
-import { reviewHref, toReview, type ReviewSource } from "../../lib/letterboxd";
+import { loved } from "../../lib/films";
+import { toReview, type ReviewSource } from "../../lib/letterboxd";
 
-// Newest first, grouped by the year each review was written.
 const reviews = (backlog as ReviewSource[])
   .map((source) => ({ source, review: toReview(source) }))
   .sort(
@@ -22,10 +22,7 @@ const byYear = years.map((year) => ({
 }));
 const lovedCount = (items: typeof reviews) =>
   items.filter(({ source }) => loved(source.rating)).length;
-// The six most recent films I loved, as a wall of posters.
-const wall = reviews
-  .filter(({ source }) => loved(source.rating) && posterUrl(source.slug))
-  .slice(0, 6);
+const totalLoved = lovedCount(reviews);
 ---
 
 <BaseLayout
@@ -33,30 +30,52 @@ const wall = reviews
   description={`${reviews.length} film reviews by Aïmen Louafi, mostly in French, from ${years.at(-1)} to ${years[0]}.`}
   current="reviews"
 >
-  <main class="page" id="main">
-    <header class="page-head has-visual">
+  <main class="page reviews-archive" id="main" data-reviews-archive>
+    <header class="page-head has-aside">
       <div class="page-head-text">
         <h1>Reviews</h1>
         <p class="page-intro">
           All {reviews.length} reviews I’ve written on Letterboxd since{" "}
-          {years.at(-1)}, most of them in French. A heart marks the{" "}
-          {lovedCount(reviews)} films I rated 3.5 out of 5 or more.
+          {years.at(-1)}, most of them in French. A heart marks the {totalLoved}{" "}
+          films I rated 3.5 out of 5 or more.
         </p>
       </div>
-      <ul class="poster-wall">
-        {wall.map(({ source, review }) => (
-          <li>
-            <a href={reviewHref(review)}>
-              <img
-                src={posterUrl(source.slug, "w342")}
-                alt={`${source.title}, read the review`}
-                width="342"
-                height="513"
-              />
+      <div class="archive-controls">
+        <nav class="year-jumps" aria-label="Jump to year">
+          {byYear.map(({ year, items }) => (
+            <a
+              href={`#reviews-${year}`}
+              data-year-jump
+              data-total={items.length}
+              data-loved-total={lovedCount(items)}
+            >
+              <span>{year}</span>
+              <span class="jump-count" data-jump-count>
+                {items.length}
+              </span>
             </a>
-          </li>
-        ))}
-      </ul>
+          ))}
+        </nav>
+        <div class="filter-bar" role="group" aria-label="Filter reviews">
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter-btn="all"
+            aria-pressed="true"
+          >
+            All <span class="filter-count">{reviews.length}</span>
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter-btn="loved"
+            aria-pressed="false"
+          >
+            Favourites <Heart lang="en" />{" "}
+            <span class="filter-count">{totalLoved}</span>
+          </button>
+        </div>
+      </div>
     </header>
 
     {byYear.map(({ year, items }) => (
@@ -64,12 +83,62 @@ const wall = reviews
         class="section"
         id={`reviews-${year}`}
         aria-labelledby={`reviews-${year}-title`}
+        data-year-section
+        data-total={items.length}
+        data-loved-total={lovedCount(items)}
       >
         <header class="section-head">
           <h2 id={`reviews-${year}-title`}>{year}</h2>
+          <p class="section-meta" data-year-count>
+            {items.length} {items.length === 1 ? "film" : "films"}
+          </p>
         </header>
-        <ReviewRows items={items} lang="en" showLabels />
+        <ReviewGrid items={items} lang="en" showLabels />
       </section>
     ))}
   </main>
+
+  <script>
+    const root = document.querySelector<HTMLElement>("[data-reviews-archive]");
+    const buttons =
+      root?.querySelectorAll<HTMLButtonElement>("[data-filter-btn]");
+    const jumps = root?.querySelectorAll<HTMLAnchorElement>("[data-year-jump]");
+    const sections = root?.querySelectorAll<HTMLElement>("[data-year-section]");
+
+    const setFilter = (mode: "all" | "loved") => {
+      if (!root || !buttons || !sections) return;
+      root.dataset.filter = mode;
+      buttons.forEach((button) => {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.filterBtn === mode),
+        );
+      });
+      jumps?.forEach((jump) => {
+        const count = Number(
+          mode === "loved" ? jump.dataset.lovedTotal : jump.dataset.total,
+        );
+        jump.hidden = count === 0;
+        const badge = jump.querySelector<HTMLElement>("[data-jump-count]");
+        if (badge) badge.textContent = String(count);
+      });
+      sections.forEach((section) => {
+        const count = Number(
+          mode === "loved" ? section.dataset.lovedTotal : section.dataset.total,
+        );
+        section.hidden = count === 0;
+        const label = section.querySelector<HTMLElement>("[data-year-count]");
+        if (label) {
+          label.textContent = `${count} ${count === 1 ? "film" : "films"}`;
+        }
+      });
+    };
+
+    buttons?.forEach((button) => {
+      button.addEventListener("click", () => {
+        const mode = button.dataset.filterBtn === "loved" ? "loved" : "all";
+        setFilter(mode);
+      });
+    });
+  </script>
 </BaseLayout>

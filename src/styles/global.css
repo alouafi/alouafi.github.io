@@ -1,36 +1,41 @@
-/* One system for every page: the tokens, then the hover layer (timings from
-   the taste skill's motion reference), then each component. */
 :root {
-  color-scheme: dark;
-  --bg: #141412;
-  --surface: #1d1d1a;
-  --ink: #eee9dd;
-  --text: #d9d4c7;
-  --muted: #aba699;
-  --subtle: #8f8a7f;
-  --line: rgba(238, 233, 221, 0.12);
-  --line-strong: rgba(238, 233, 221, 0.24);
-  --accent: #e8604a;
-  --max-width: 68rem;
-  --reading-width: 42rem;
-  --gutter: clamp(1.25rem, 5vw, 3rem);
-  --header-h: 4.5rem;
-  --page-top: clamp(2.5rem, 6vw, 4.5rem);
-  --section-gap: clamp(4rem, 8vw, 6rem);
-  --r-sm: 2px;
-  --r-md: 4px;
-  --m-in: 140ms;
-  --m-out: 200ms;
-  --m-press: 90ms;
-  --m-image: 600ms;
-  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --serif:
-    "Newsreader Variable", "Iowan Old Style", Georgia, "Hiragino Mincho ProN",
-    "Yu Mincho", serif;
-  --sans:
-    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    sans-serif;
+  color-scheme: light dark;
+  --bg: #f6f6f5;
+  --surface: #eaeae8;
+  --ink: #101010;
+  --on-ink: #ffffff;
+  --text: #2c2c2a;
+  --muted: #666663;
+  --line: rgba(16, 16, 16, 0.11);
+  --line-strong: rgba(16, 16, 16, 0.28);
+  --frame: rgba(16, 16, 16, 0.08);
+  --red: #c8321f;
+  --max-width: 82rem;
+  --reading-width: 41rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --header-h: 3.75rem;
+  --section-gap: clamp(3.5rem, 6.5vw, 5.5rem);
+  --radius: 2px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --font:
+    "Schibsted Grotesk Variable", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0c0c;
+    --surface: #171717;
+    --ink: #f4f4f2;
+    --on-ink: #0c0c0c;
+    --text: #cfcfcc;
+    --muted: #8a8a86;
+    --line: rgba(255, 255, 255, 0.11);
+    --line-strong: rgba(255, 255, 255, 0.28);
+    --frame: rgba(255, 255, 255, 0.1);
+    --red: #e04632;
+  }
 }
 
 *,
@@ -39,9 +44,8 @@
   box-sizing: border-box;
 }
 
-/* Anchor jumps land below the fixed header. */
 html {
-  scroll-padding-top: calc(var(--header-h) + 1rem);
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
 }
 
 @view-transition {
@@ -52,8 +56,8 @@ body {
   margin: 0;
   color: var(--text);
   background: var(--bg);
-  font-family: var(--serif);
-  font-size: 1.0625rem;
+  font-family: var(--font);
+  font-size: 1rem;
   line-height: 1.6;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
@@ -64,52 +68,53 @@ img {
   max-width: 100%;
 }
 
-/* Sections set their own display, which would otherwise override this. */
 [hidden] {
   display: none !important;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
-  transition: color var(--m-out) var(--m-ease);
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition:
+    color 160ms var(--ease),
+    text-decoration-color 160ms var(--ease);
 }
 
 a:hover {
   color: var(--ink);
-  transition-duration: var(--m-in);
+  text-decoration-color: currentColor;
 }
 
-/* The focus ring settles in from 6px away. */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
-  animation: focus-in var(--m-out) var(--m-ease);
-}
-
-@keyframes focus-in {
-  from {
-    outline-color: transparent;
-    outline-offset: 6px;
-  }
 }
 
 ::selection {
-  color: var(--ink);
-  background: rgba(232, 96, 74, 0.4);
+  color: var(--on-ink);
+  background: var(--ink);
 }
 
-/* Clipped rather than moved away, so it stays hidden under reduced motion. */
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 550;
+  text-wrap: balance;
+}
+
 .skip-link {
   position: absolute;
   z-index: 20;
   top: 0.75rem;
   left: 0.75rem;
   padding: 0.5rem 0.9rem;
-  color: var(--bg);
+  border-radius: var(--radius);
+  color: var(--on-ink);
   background: var(--ink);
-  font-family: var(--sans);
-  font-size: 0.9rem;
   clip-path: inset(50%);
 }
 
@@ -129,387 +134,255 @@ a:hover {
   border: 0;
 }
 
-/* Hover layer */
-
-/* Links in running text rest on a red hairline; the ink line draws from
-   the left on hover and leaves to the right. */
-:is(.page-intro, .intro-lead, .intro-text, .article-body) a:not([class]),
-.intro-links a,
-.footer-links a {
-  background-image:
-    linear-gradient(currentColor, currentColor),
-    linear-gradient(var(--accent), var(--accent));
-  background-position:
-    right 0 bottom 0,
-    0 100%;
-  background-repeat: no-repeat;
-  background-size:
-    0% 1px,
-    100% 1px;
-  padding-bottom: 2px;
-  transition:
-    background-size var(--m-out) var(--m-ease),
-    color var(--m-out) var(--m-ease);
-}
-
-/* The footer's links rest bare. */
-.footer-links a {
-  background-size:
-    0% 1px,
-    0% 1px;
-}
-
-:is(.page-intro, .intro-lead, .intro-text, .article-body)
-  a:not([class]):is(:hover, :focus-visible),
-.intro-links a:is(:hover, :focus-visible),
-.footer-links a:is(:hover, :focus-visible) {
-  background-position:
-    left 0 bottom 0,
-    0 100%;
-  background-size:
-    100% 1px,
-    100% 1px;
-  transition-duration: var(--m-in);
-}
-
-/* Arrows move 3px toward where they lead. */
 .arrow {
   display: inline-block;
-  transition: transform var(--m-out) var(--m-ease);
+  margin-left: 0.3em;
+  transition: transform 180ms var(--ease);
 }
 
 .arrow-back {
-  margin-right: 0.35em;
+  margin: 0 0.35em 0 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(a:hover, li:hover, .review:hover) > .arrow,
-  :is(a:hover, li:hover, .review:hover) :not(a) > .arrow {
+  a:hover > .arrow,
+  a:hover .arrow,
+  :is(.card, .lead-card, .review):hover .arrow {
     transform: translateX(3px);
-    transition-duration: var(--m-in);
   }
 
-  a:hover .arrow-back {
+  a:hover > .arrow-back {
     transform: translateX(-3px);
   }
-}
 
-/* Pictures that lead somewhere zoom inside their frame, and posters turn
-   from black and white to colour. */
-.row-poster img,
-.film-poster img,
-.review-poster img,
-.poster-wall img,
-.feature-image img {
-  transition:
-    transform var(--m-image) var(--m-ease),
-    filter var(--m-image) var(--m-ease);
-}
-
-/* The poster wall on the Reviews page stays in colour, like the other
-   page heads' pictures. */
-.row-poster img,
-.film-poster img,
-.review-poster img {
-  filter: grayscale(1) contrast(1.05);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  :is(.article-rows li, .review-rows li, .review):hover
-    :is(.row-poster, .review-poster)
-    img,
-  .film a:hover .film-poster img,
-  .poster-wall a:hover img,
-  .feature:hover .feature-image img {
-    filter: none;
-    transform: scale(1.03);
+  a:hover .arrow-down {
+    transform: translateY(2px);
   }
 }
 
-/* Buttons: one filled, one outlined. They rise 1px on hover and press down
-   on click. */
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 2rem 0 0;
+.nowrap {
+  white-space: nowrap;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0.55rem 1.5rem;
-  border: 1px solid transparent;
-  border-radius: var(--r-md);
-  font-family: var(--sans);
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.25;
-  text-align: center;
-  transition:
-    background-color var(--m-out) var(--m-ease),
-    border-color var(--m-out) var(--m-ease),
-    color var(--m-out) var(--m-ease),
-    transform var(--m-press) var(--m-ease);
+.heart {
+  display: inline-block;
+  flex-shrink: 0;
+  margin-left: 0.35em;
+  color: var(--red);
+  vertical-align: -0.04em;
 }
 
-/* Dark text: white on this red would fall under 4.5:1. */
-.btn-primary {
-  color: var(--bg);
-  background: var(--accent);
-}
-
-.btn-primary:hover {
-  color: var(--bg);
-  background: color-mix(in oklab, var(--accent) 86%, var(--ink));
-}
-
-.btn-secondary {
-  color: var(--ink);
-  border-color: var(--line-strong);
-}
-
-.btn-secondary:hover {
-  background: color-mix(in oklab, var(--bg) 92%, var(--ink));
-  border-color: color-mix(in oklab, var(--ink) 40%, transparent);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn:hover {
-    transform: translateY(-1px);
-    transition-duration: var(--m-in);
-  }
-}
-
-.btn:active {
-  transform: translateY(1px) scale(0.985);
-}
-
-/* Page frame */
+/* Frame */
+.header-inner,
 .page,
 .site-footer {
   width: min(100% - 2 * var(--gutter), var(--max-width));
   margin-inline: auto;
 }
 
-/* The header is one bar across the window, the same at every scroll
-   position; its content lines up with the page. */
+/* Header */
 .site-header {
   position: sticky;
   z-index: 10;
   top: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.header-inner {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem 2rem;
+  gap: 0.5rem 2rem;
   min-height: var(--header-h);
-  padding-block: 0.75rem;
-  padding-inline: max(var(--gutter), (100% - var(--max-width)) / 2);
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
+  padding-block: 0.65rem;
 }
 
 .site-name {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.65rem;
   color: var(--ink);
-  font-size: 1.35rem;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  text-decoration: none;
 }
 
 .seal {
-  width: 2.25rem;
-  height: auto;
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.4rem;
-  font-family: var(--sans);
-  font-size: 0.95rem;
+  gap: 0.25rem 1.75rem;
+  font-size: 0.875rem;
 }
 
-/* Nav words rest bare and draw a line 4px under them on hover; the
-   current page keeps a still red bar. */
 .site-nav a {
-  padding-bottom: 4px;
-  white-space: nowrap;
+  padding-block: 0.2rem;
   color: var(--muted);
-  background: linear-gradient(var(--ink), var(--ink)) no-repeat right 0 bottom
-    0 / 0% 1px;
-  transition:
-    background-size var(--m-out) var(--m-ease),
-    color var(--m-out) var(--m-ease);
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.site-nav a:is(:hover, :focus-visible) {
+.site-nav a:hover {
   color: var(--ink);
-  background-position: left 0 bottom 0;
-  background-size: 100% 1px;
-  transition-duration: var(--m-in);
 }
 
 .site-nav a[aria-current="page"] {
   color: var(--ink);
-  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% /
-    100% 2px;
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.45em;
 }
 
 .page {
-  padding-top: var(--page-top);
+  padding-top: clamp(2.5rem, 5.5vw, 4.5rem);
 }
 
-.site-footer {
+/* Hairline index navigation (used in Home, Cinema, and Cannes openings) */
+.index-links {
   display: grid;
-  gap: 0.6rem;
-  margin-top: var(--section-gap);
-  padding-block: 2rem 3rem;
   border-top: 1px solid var(--line);
-  color: var(--subtle);
-  font-family: var(--sans);
-  font-size: 0.875rem;
 }
 
-.site-footer p {
-  margin: 0;
-}
-
-.footer-links {
+.index-links a {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
-  font-size: 0.95rem;
-}
-
-.footer-links a {
-  color: var(--muted);
-}
-
-.footer-credit {
-  max-width: 38rem;
-}
-
-.footer-credit img {
-  display: inline-block;
-  margin-right: 0.4rem;
-  vertical-align: -0.05em;
-}
-
-/* Page titles */
-h1 {
-  margin: 0;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--line);
   color: var(--ink);
-  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.index-links a:hover {
+  border-bottom-color: var(--line-strong);
+}
+
+.index-sub {
+  color: var(--muted);
   font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 
-.page-head {
-  max-width: 48rem;
+.index-sub sup {
+  font-size: 0.7em;
+  line-height: 0;
 }
 
-/* A page head with a picture: the text on the left, the picture on the
-   right, stacked on narrow screens. */
-.page-head.has-visual {
+.index-meta {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.index-links a:hover .index-meta {
+  color: var(--ink);
+}
+
+/* Home opening */
+.opening {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
-  max-width: none;
+  gap: clamp(2rem, 4vw, 3rem);
+  align-items: end;
+}
+
+.opening h1 {
+  font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  max-width: 24ch;
+}
+
+@media (min-width: 58em) {
+  .opening {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  }
+
+  .opening h1 {
+    grid-column: 1 / 8;
+  }
+
+  .opening .index-links {
+    grid-column: 9 / 13;
+  }
+}
+
+/* Page heads */
+.page-head {
+  display: grid;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  align-items: end;
+}
+
+.page-head h1 {
+  font-size: clamp(2.25rem, 4.4vw, 3.6rem);
+  font-weight: 550;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
 
 .page-intro {
   max-width: 40rem;
-  margin: 1.4rem 0 0;
-  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  margin: 1rem 0 0;
+  color: var(--text);
+  font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
   line-height: 1.55;
 }
 
-.page-photo {
-  width: 100%;
-  height: auto;
-  border-radius: var(--r-md);
-  background: var(--surface);
+@media (min-width: 58em) {
+  .page-head.has-aside {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  }
+
+  .page-head.has-aside .page-head-text {
+    grid-column: 1 / 8;
+  }
+
+  .page-head.has-aside > :last-child {
+    grid-column: 9 / 13;
+  }
 }
 
-/* The latest press piece on the Cinema page. */
-.feature {
+/* Cannes lead widescreen photograph */
+.cannes-hero {
   position: relative;
-  display: grid;
-  gap: 0.4rem;
-  align-content: start;
-}
-
-.feature-image {
-  display: block;
-  margin-bottom: 0.6rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
   overflow: hidden;
-  border-radius: var(--r-md);
+  border-radius: var(--radius);
   background: var(--surface);
 }
 
-.feature-image img {
+.cannes-hero::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--frame);
+  border-radius: var(--radius);
+  pointer-events: none;
+  content: "";
+}
+
+.cannes-hero img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-}
-
-.feature-label {
-  color: var(--subtle);
-  font-family: var(--sans);
-  font-size: 0.875rem;
-}
-
-.feature-title {
-  color: var(--ink);
-  font-size: clamp(1.45rem, 2.4vw, 1.75rem);
-  line-height: 1.2;
-}
-
-.feature:hover .feature-title {
-  color: var(--accent);
-}
-
-.feature-meta {
-  color: var(--muted);
-  font-size: 1.05rem;
-  font-style: italic;
-}
-
-/* The films I loved most recently, on the Reviews page. */
-.poster-wall {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  align-content: start;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.poster-wall a {
-  display: block;
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-  border-radius: var(--r-md);
-  background: var(--surface);
-}
-
-.poster-wall img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.text-link {
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.9rem;
+  object-position: 50% 44%;
 }
 
 .empty-state {
@@ -520,6 +393,8 @@ h1 {
 /* Sections */
 .section {
   margin-top: var(--section-gap);
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line);
 }
 
 .section-head {
@@ -527,279 +402,477 @@ h1 {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 0.25rem 1rem;
-  padding-bottom: 0.7rem;
-  border-bottom: 1px solid var(--line-strong);
+  gap: 0.5rem 1.5rem;
+  margin-bottom: clamp(1.5rem, 2.5vw, 2.25rem);
 }
 
 .section-head h2 {
-  margin: 0;
-  color: var(--ink);
-  font-size: clamp(1.75rem, 2.6vw, 2.1rem);
-  font-weight: 400;
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: 550;
   line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
 }
 
 .section-meta,
 .edition-number {
   margin: 0;
-  color: var(--subtle);
-  font-family: var(--sans);
-  font-size: 0.875rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .edition-number {
-  margin-left: 0.4rem;
+  margin-left: 0.5rem;
 }
 
 .edition-number sup {
-  font-size: 0.75em;
+  font-size: 0.7em;
   line-height: 0;
 }
 
-/* Home: alone on the first screen, centred in it, with the portrait on the
-   left and the name and text beside it. */
-.intro {
-  display: grid;
-  grid-template-columns: 16rem minmax(0, 1fr);
-  gap: 0 clamp(2rem, 6vw, 5rem);
-  align-content: center;
-  min-height: calc(100svh - var(--header-h) - 2 * var(--page-top));
+.text-link {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
 }
 
-.intro h1 {
-  grid-row: 1;
-  grid-column: 2;
-  margin-bottom: 1.75rem;
-  font-size: clamp(3rem, 6.5vw, 6.5rem);
-  line-height: 1.05;
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* Photographic framing: sharp 2px cinema edges with subtle inner hairline so
+   dark posters never vanish into dark ground and white posters stay defined. */
+.card-image,
+.poster-image,
+.review-poster,
+.film-poster,
+.about-portrait {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.card-image::after,
+.poster-image::after,
+.review-poster::after,
+.film-poster::after,
+.about-portrait::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--frame);
+  border-radius: var(--radius);
+  pointer-events: none;
+  content: "";
+}
+
+.card-image img,
+.poster-image img,
+.review-poster img,
+.film-poster img,
+.about-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lead-card:hover .card-image img,
+  .card:hover .card-image img,
+  .poster-tile:hover .poster-image img,
+  .review:hover .review-poster img,
+  .film a:hover .film-poster img {
+    transform: scale(1.025);
+  }
+}
+
+/* Lead asymmetric feature spread (Home #1, Cinema Essay, Cannes 2025, Other) */
+.lead-card {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.lead-card .card-image {
+  aspect-ratio: 16 / 9;
+}
+
+.lead-card-body {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+}
+
+.lead-card-heading {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 550;
+  line-height: 1.14;
   letter-spacing: -0.025em;
 }
 
-.intro-text {
-  grid-row: 2;
-  grid-column: 2;
+.lead-card .card-title {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 
-.intro-text p {
-  max-width: 40rem;
-  text-wrap: pretty;
-  margin: 0 0 1rem;
-  font-size: clamp(1.1rem, 1.6vw, 1.22rem);
+.lead-card .card-desc {
+  font-size: 1.0625rem;
+  line-height: 1.58;
+  max-width: 44ch;
 }
 
-.intro-text .intro-lead {
-  max-width: none;
-  text-wrap: pretty;
-  margin-bottom: 1.5rem;
-  color: var(--ink);
-  font-size: clamp(1.45rem, 2.6vw, 2rem);
-  line-height: 1.3;
+@media (min-width: 58em) {
+  .lead-card {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    align-items: center;
+  }
+
+  .lead-card .card-image {
+    grid-column: 1 / 8;
+  }
+
+  .lead-card-body {
+    grid-column: 8 / 13;
+  }
 }
 
-.intro-text .actions {
-  margin: 2rem 0 0;
-}
-
-.intro-text .intro-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
-  margin-top: 1.5rem;
-  font-family: var(--sans);
-  font-size: 0.95rem;
-}
-
-/* 16rem keeps the 512px portrait sharp on 2x screens. */
-.portrait {
-  grid-row: 1 / span 2;
-  grid-column: 1;
-  align-self: start;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 30%;
-  border-radius: var(--r-md);
-  filter: grayscale(1) contrast(1.05);
-  transition: filter var(--m-image) var(--m-ease);
-}
-
-.portrait:hover {
-  filter: none;
-}
-
-/* Post list (Tech, Other) */
-.post-list {
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.post-list a {
+/* Editorial article cards */
+.cards {
   display: grid;
-  gap: 0.3rem;
-  padding: 1.15rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.post-title {
-  color: var(--ink);
-  font-size: 1.3rem;
-  line-height: 1.3;
-}
-
-.post-byline,
-.post-meta {
-  color: var(--subtle);
-  font-family: var(--sans);
-  font-size: 0.875rem;
-}
-
-.post-byline {
-  color: var(--muted);
-}
-
-.post-list a:hover .post-title {
-  color: var(--accent);
-}
-
-/* Rows of articles and reviews, with a small poster */
-.article-rows,
-.review-rows {
+  gap: clamp(2.25rem, 3.5vw, 3rem) clamp(1.25rem, 2.2vw, 2rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.review-rows {
-  display: grid;
+.cards.cols-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 2.5rem;
 }
 
-.article-rows li,
-.review-rows li {
+.cards.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lead-card + .cards {
+  margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+  padding-top: clamp(2rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--line);
+}
+
+.card {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.8rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.article-rows li {
-  padding-block: 1rem;
-}
-
-/* One width for every list, so titles line up where article and review
-   lists follow each other. */
-.row-poster {
-  flex-shrink: 0;
-  width: 2.75rem;
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-  border-radius: var(--r-sm);
-  background: var(--surface);
-}
-
-.row-poster img,
-.film-poster img,
-.review-poster img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.row-film {
   display: grid;
-  flex: 1;
-  gap: 0.15rem;
-  min-width: 0;
+  align-content: start;
+  gap: 0.45rem;
 }
 
-.row-film a {
+.card .card-image {
+  margin-bottom: 0.55rem;
+  aspect-ratio: 16 / 9;
+}
+
+.card-title {
   color: var(--ink);
-  font-size: 1.15rem;
+  font-size: clamp(1.125rem, 1.45vw, 1.3125rem);
+  font-weight: 550;
   line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-decoration: none;
 }
 
-.article-rows .row-film a {
-  font-size: clamp(1.25rem, 2vw, 1.45rem);
+.card-desc {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.52;
 }
 
-/* The title link covers the whole row. */
-.row-film a::after,
+.card-title::after,
+.poster-title::after,
 .review-title a::after {
   position: absolute;
   inset: 0;
   content: "";
 }
 
-.article-rows li:hover .row-film a,
-.review-rows li:hover .row-film a {
-  color: var(--accent);
+.lead-card:hover .card-title,
+.card:hover .card-title,
+.poster-tile:hover .poster-title,
+.review:hover .review-title a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
-.row-heart {
-  margin-left: 0.35em;
-  color: var(--accent);
-  font-size: 0.8em;
-}
-
-.row-director {
+.card-meta,
+.poster-meta,
+.review-meta,
+.film-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.4rem;
+  margin: 0;
   color: var(--muted);
-  font-size: 0.98rem;
-  font-style: italic;
-  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
 }
 
-/* The right-hand column of a review row: an optional context label above
-   the link label, both on the same edge. */
-.row-side {
+.card-meta {
+  font-size: 0.875rem;
+}
+
+/* Middle-dot metadata separators that hide cleanly on line wraps. */
+:is(.card-meta, .poster-meta, .review-meta) {
+  --dot: 1.05em;
+  gap: 0;
+  margin-inline-start: calc(-1 * var(--dot));
+  clip-path: inset(-0.5em -0.5em -0.5em var(--dot));
+}
+
+:is(.card-meta, .poster-meta, .review-meta) > * {
+  position: relative;
+  padding-inline-start: var(--dot);
+}
+
+:is(.card-meta, .poster-meta, .review-meta) > *::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--dot);
+  content: "·";
+  text-align: center;
+}
+
+/* About (12-column architectural spread, balanced left-to-right) */
+.about-grid {
   display: grid;
-  flex-shrink: 0;
-  justify-items: end;
-  gap: 0.2rem;
-  text-align: right;
+  gap: clamp(2rem, 4vw, 3rem);
+  align-items: start;
 }
 
-.row-tag {
-  color: var(--subtle);
-  font-family: var(--sans);
+.about-portrait {
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  max-width: 18rem;
+}
+
+.about-portrait img {
+  object-position: 50% 20%;
+}
+
+.about-body {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+.about-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.about-body h2 {
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.about-body p {
+  margin: 0;
+  max-width: 54ch;
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  line-height: 1.65;
+}
+
+.about-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.about-links a:hover {
+  border-color: var(--line-strong);
+}
+
+@media (min-width: 58em) {
+  .about-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    align-items: stretch;
+  }
+
+  .about-portrait {
+    grid-column: 1 / 4;
+    max-width: none;
+  }
+
+  .about-body {
+    grid-column: 5 / 13;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+
+/* Reviews archive header controls */
+.archive-controls {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.year-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.year-jumps a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.year-jumps a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.jump-count {
+  color: var(--muted);
   font-size: 0.8125rem;
-  white-space: nowrap;
+  font-weight: 400;
 }
 
-.row-read,
-.row-source {
-  flex-shrink: 0;
-  color: var(--subtle);
-  font-family: var(--sans);
-  font-size: 0.85rem;
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--line);
 }
 
-.row-source {
-  display: grid;
-  justify-items: end;
-  gap: 0.2rem;
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  background: none;
   color: var(--muted);
-  text-align: right;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color 150ms var(--ease),
+    border-color 150ms var(--ease);
 }
 
-.row-date {
-  color: var(--subtle);
-}
-
-.review-rows li:hover .row-read {
+.filter-btn:hover {
   color: var(--ink);
 }
 
-/* Latest reviews on the Cinema page */
+.filter-btn[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.filter-btn .heart {
+  margin-left: 0;
+}
+
+.filter-count {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.reviews-archive[data-filter="loved"] .poster-tile:not([data-loved="true"]) {
+  display: none;
+}
+
+/* Poster wall */
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2.15rem clamp(1rem, 1.6vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards + .poster-grid,
+.lead-card + .poster-grid {
+  margin-top: clamp(2.75rem, 5vw, 4rem);
+  padding-top: clamp(2rem, 3.5vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.poster-tile {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+}
+
+.poster-image {
+  margin-bottom: 0.55rem;
+  aspect-ratio: 2 / 3;
+}
+
+.poster-title {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.poster-meta {
+  font-size: 0.8125rem;
+  line-height: 1.38;
+}
+
+/* Latest reviews ledger on Cinema */
 .review-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 2.5rem;
+  gap: 2rem clamp(1.5rem, 3vw, 3rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -808,141 +881,195 @@ h1 {
 .review {
   position: relative;
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
+  grid-template-columns: 5.25rem minmax(0, 1fr);
   gap: 1.25rem;
   align-items: start;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--line);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
 }
 
 .review-poster {
-  display: block;
   aspect-ratio: 2 / 3;
-  overflow: hidden;
-  border-radius: var(--r-sm);
-  background: var(--surface);
 }
 
 .review-body {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
-.review p {
+:where(.review p) {
   margin: 0;
-}
-
-.review-label,
-.review-year,
-.review-meta,
-.review-more {
-  font-family: var(--sans);
-  font-size: 0.85rem;
-}
-
-.review-label {
-  color: var(--accent);
 }
 
 .review-title {
-  margin: 0;
-  color: var(--ink);
-  font-size: 1.3rem;
-  font-weight: 400;
-  line-height: 1.2;
+  font-size: 1.1875rem;
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 
-.review:hover .review-title a {
-  color: var(--accent);
+.review-title a {
+  text-decoration: none;
 }
 
 .review-year {
-  margin-left: 0.35rem;
-  color: var(--subtle);
+  margin-left: 0.3rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }
 
 .review-meta {
-  display: flex;
-  gap: 0.75rem;
-  color: var(--subtle);
+  font-size: 0.875rem;
 }
 
 .film-rating {
-  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  color: var(--ink);
+}
+
+.film-rating .heart {
+  margin-left: 0.2em;
 }
 
 .review-excerpt {
   color: var(--text);
+  font-size: 0.9375rem;
   line-height: 1.55;
 }
 
 .review-spoiler {
-  color: var(--subtle);
-}
-
-.review-more {
   color: var(--muted);
-}
-
-.review:hover .review-more {
-  color: var(--ink);
 }
 
 /* Recently watched */
 .film-strip {
-  /* Contains the visually hidden labels, which would otherwise be placed
-     outside the horizontal scroller and widen the page on phones. */
   position: relative;
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 1.25rem 1rem;
-  margin: 1.25rem 0 0;
+  gap: 1.5rem 1rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .film a {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.45rem;
+  text-decoration: none;
 }
 
 .film-poster {
-  display: block;
   aspect-ratio: 2 / 3;
-  overflow: hidden;
-  border-radius: var(--r-sm);
-  background: var(--surface);
 }
 
 .film-title {
   color: var(--ink);
-  font-size: 1rem;
-  line-height: 1.2;
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.28;
 }
 
 .film a:hover .film-title {
-  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .film-meta {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.15rem 0.5rem;
-  color: var(--subtle);
-  font-family: var(--sans);
-  font-size: 0.8125rem;
+  align-items: center;
+  gap: 0.15rem 0.4rem;
+  font-size: 0.78125rem;
 }
 
-/* Photos and film stills */
+/* Tech index ledger */
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-list li:first-child a {
+  padding-top: 0;
+}
+
+.post-list a {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  gap: 0.4rem 2rem;
+  align-items: baseline;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.post-list a:hover {
+  border-bottom-color: var(--line-strong);
+}
+
+.post-date {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.post-main {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.post-title {
+  color: var(--ink);
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  font-weight: 550;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.post-list a:hover .post-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.post-byline {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.post-desc {
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.52;
+  max-width: 58ch;
+}
+
+.post-source {
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.post-list a:hover .post-source {
+  color: var(--ink);
+}
+
+/* Film stills on review pages */
 .still {
-  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  position: relative;
+  margin: clamp(2rem, 4.5vw, 3rem) 0 0;
 }
 
 .still img {
   width: 100%;
   height: auto;
-  border-radius: var(--r-md);
+  border-radius: var(--radius);
+  border: 1px solid var(--frame);
   background: var(--surface);
 }
 
@@ -959,50 +1086,47 @@ h1 {
   margin-inline: auto;
 }
 
-.article-kicker {
-  margin: 0 0 1rem;
-  font-family: var(--sans);
-  font-size: 0.9rem;
-}
-
-.article-kicker a {
-  color: var(--muted);
-}
-
-.article-kicker a:hover {
-  color: var(--ink);
-}
-
 .article-header h1 {
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-size: clamp(2.125rem, 4.2vw, 3.25rem);
+  font-weight: 550;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 .article-deck {
-  margin: 0.8rem 0 0;
+  margin: 1rem 0 0;
   color: var(--muted);
-  font-size: 1.2rem;
-  line-height: 1.45;
+  font-size: 1.1875rem;
+  line-height: 1.48;
 }
 
 .article-meta {
-  margin: 1.2rem 0 0;
-  color: var(--subtle);
-  font-family: var(--sans);
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
   font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 
-.article-meta [aria-hidden="true"] {
-  color: var(--accent);
+.article-meta a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
 }
 
 .article-body {
   margin-top: clamp(2rem, 4vw, 3rem);
-  font-size: clamp(1.1rem, 1.4vw, 1.22rem);
-  line-height: 1.7;
+  font-size: 1.125rem;
+  line-height: 1.68;
 }
 
 .article-body p {
   margin: 0 0 1.25em;
+}
+
+.article-body a {
+  text-decoration: underline;
 }
 
 .article-body em,
@@ -1011,25 +1135,23 @@ h1 {
 }
 
 .article-body h2 {
-  margin: 2.2em 0 0.7em;
-  color: var(--ink);
-  font-size: 1.6rem;
-  font-weight: 400;
+  margin: 2.4em 0 0.7em;
+  font-size: 1.5rem;
+  font-weight: 550;
   line-height: 1.2;
-  text-wrap: balance;
+  letter-spacing: -0.02em;
 }
 
 .article-body h3 {
   margin: 1.8em 0 0.5em;
-  color: var(--ink);
-  font-size: 1.25rem;
-  font-weight: 500;
+  font-size: 1.1875rem;
+  font-weight: 550;
 }
 
 .article-body blockquote {
-  margin: 1.6em 0;
-  padding-left: 1.1em;
-  border-left: 2px solid var(--accent);
+  margin: 1.75em 0;
+  padding-left: 1.25em;
+  border-left: 1.5px solid var(--ink);
   color: var(--ink);
   font-style: italic;
 }
@@ -1041,12 +1163,12 @@ h1 {
 }
 
 .article-body li::marker {
-  color: var(--subtle);
+  color: var(--muted);
 }
 
 .article-body code {
   padding: 0.1em 0.3em;
-  border-radius: var(--r-sm);
+  border-radius: var(--radius);
   background: var(--surface);
   font-family: var(--mono);
   font-size: 0.85em;
@@ -1055,9 +1177,9 @@ h1 {
 .article-body pre {
   overflow-x: auto;
   padding: 1rem 1.25rem;
-  border-radius: var(--r-sm);
+  border-radius: var(--radius);
   background: var(--surface);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 .article-body pre code {
@@ -1074,15 +1196,14 @@ h1 {
 
 .article-body .review-source {
   margin-top: 2.5rem;
-  font-family: var(--sans);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .article-body .review-source a {
   color: var(--muted);
 }
 
-/* Figures inside posts: wider than the text, centred on the page. */
+/* Figures inside posts */
 .article-figure {
   position: relative;
   left: 50%;
@@ -1095,7 +1216,8 @@ h1 {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: var(--r-md);
+  border-radius: var(--radius);
+  border: 1px solid var(--frame);
   background: var(--surface);
 }
 
@@ -1129,110 +1251,119 @@ h1 {
 
 .article-figure figcaption {
   margin-top: 0.7rem;
-  color: var(--subtle);
-  font-family: var(--sans);
-  font-size: 0.8125rem;
+  color: var(--muted);
+  font-size: 0.875rem;
   text-align: center;
 }
 
 .article-figure cite {
-  color: var(--muted);
-  font-style: normal;
+  color: inherit;
 }
 
 .article-footer {
   margin-top: 3.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
-  font-family: var(--sans);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
 }
 
 .article-footer a {
-  color: var(--muted);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
 }
 
 .article-footer a:hover {
-  color: var(--ink);
+  text-decoration: underline;
 }
 
-/* Wide screens: page heads beside their picture, section titles in a left
-   column. */
-@media (min-width: 62em) {
-  .page-head.has-visual {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: start;
+/* Footer */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem 2.5rem;
+  margin-top: var(--section-gap);
+  padding-block: 2rem 2.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.footer-colophon {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.footer-copy {
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.footer-credit {
+  max-width: 38rem;
+  line-height: 1.5;
+}
+
+.footer-credit img {
+  display: inline-block;
+  margin-right: 0.45rem;
+  vertical-align: -0.05em;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  font-size: 0.875rem;
+}
+
+.footer-links a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 64em) {
+  .cards.cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .section {
-    display: grid;
-    grid-template-columns: 13rem minmax(0, 1fr);
-    column-gap: 3rem;
-  }
-
-  .section-head {
-    grid-row: 1 / span 3;
-    flex-direction: column;
-    align-self: start;
-    justify-content: start;
-    gap: 0.6rem;
-    padding: 0.85rem 0 0;
-    border-bottom: 0;
-  }
-
-  .section > :not(.section-head) {
-    grid-column: 2;
-    border-top: 1px solid var(--line-strong);
-  }
-
-  .section > :not(.section-head) ~ :not(.section-head) {
-    border-top: 0;
-  }
-
-  .edition-number {
-    display: block;
-    margin: 0.35rem 0 0;
+  .poster-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .film-strip {
-    padding-top: 1.25rem;
-    margin-top: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-/* Tablets and phones */
-@media (max-width: 800px) {
-  .intro {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .intro h1 {
-    grid-row: auto;
-    grid-column: auto;
-    margin-bottom: 0;
-    font-size: clamp(2.5rem, 12vw, 4.5rem);
-  }
-
-  .intro-text {
-    grid-row: auto;
-    grid-column: auto;
-  }
-
-  /* After the text, so the buttons stay on the first screen. */
-  .portrait {
-    grid-row: auto;
-    grid-column: auto;
-    width: min(16rem, 70%);
-  }
-
-  .review-rows,
+@media (max-width: 48em) {
+  .cards.cols-2,
+  .cards.cols-3,
   .review-list {
     grid-template-columns: 1fr;
   }
 
-  /* Six posters in two rows rather than a sideways scroller. */
+  .post-list a {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .post-source {
+    text-align: left;
+  }
+
+  .poster-grid,
   .film-strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1244,84 +1375,50 @@ h1 {
   .article-gallery {
     grid-template-columns: 1fr;
   }
+
+  .about-links {
+    grid-template-columns: 1fr;
+  }
+
+  .about-links li + li a {
+    border-top: 0;
+  }
 }
 
-@media (max-width: 40em) {
+@media (max-width: 42em) {
   .nav-long {
     display: none;
   }
 }
 
 @media (max-width: 560px) {
-  :root {
-    --header-h: 3.75rem;
-  }
-
-  /* On phones the seal stands for the name, so the menu fits on one row. */
-  .site-name span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-  }
-
-  .site-header {
-    gap: 0.5rem 1rem;
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding-block: 0.75rem;
   }
 
   .site-nav {
-    gap: 0.35rem 1rem;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.35rem 0.75rem;
   }
 
-  .actions .btn {
-    flex: 1 1 100%;
-    justify-content: center;
+  .poster-grid {
+    gap: 1.5rem 0.75rem;
   }
 
-  /* One row of posters, so the list starts on the first screen. */
-  .poster-wall li:nth-child(n + 4) {
-    display: none;
-  }
-
-  .row-read-long {
-    display: none;
-  }
-
-  .article-rows li {
-    flex-wrap: wrap;
-    row-gap: 0.5rem;
-  }
-
-  .row-source {
-    display: flex;
-    flex-basis: 100%;
-    flex-wrap: wrap;
-    gap: 0.2rem 0.75rem;
-    padding-left: 3.75rem;
-    text-align: left;
-  }
-
-  .row-source > * {
-    white-space: nowrap;
+  .cannes-hero img {
+    aspect-ratio: 4 / 3;
   }
 }
 
-@media (max-width: 360px) {
-  .site-nav {
-    gap: 0.35rem 0.8rem;
-    font-size: 0.9rem;
-  }
-}
-
-/* Colours still change; nothing moves or scales. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation: none !important;
-    transform: none !important;
+    transition-duration: 0s !important;
   }
 
   ::view-transition-old(root),

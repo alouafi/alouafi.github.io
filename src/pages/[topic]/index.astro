@@ -1,10 +1,8 @@
 ---
-import ArticleRows from "../../components/ArticleRows.astro";
+import ArticleCards from "../../components/ArticleCards.astro";
 import Letterboxd from "../../components/Letterboxd.astro";
 import backlog from "../../data/letterboxd-reviews.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { directedBy, film, loved, tmdbImage } from "../../lib/films";
-import type { ReviewSource } from "../../lib/letterboxd";
 import {
   formatDate,
   getPublishedPosts,
@@ -52,23 +50,10 @@ const { label } = topicPages[topic];
 const posts = (await getPublishedPosts()).filter(
   (post) => post.data.topic === topic,
 );
-// The Cinema page separates pieces published by media outlets from essays
-// on this site; other topics keep a single list.
 const press = posts.filter((post) => isExternal(postHref(post)));
 const essays = posts.filter((post) => !isExternal(postHref(post)));
-
-// The latest press piece leads the Cinema page, with a still of its film.
-const lead = press[0];
-const leadFilm = film(lead?.data.film);
-const leadStill = leadFilm?.backdrop;
-const leadLoved =
-  lead !== undefined &&
-  (lead.data.favourite ||
-    loved(
-      (backlog as ReviewSource[]).find(
-        (review) => review.slug === lead.data.film,
-      )?.rating,
-    ));
+const hasCovers =
+  posts.length > 0 && posts.every((post) => post.data.cover || post.data.film);
 
 const feed = { title: `Aïmen Louafi — ${label}`, href: topicFeedHref(topic) };
 ---
@@ -80,52 +65,32 @@ const feed = { title: `Aïmen Louafi — ${label}`, href: topicFeedHref(topic) }
   {feed}
 >
   <main class="page" id="main">
-    <header class:list={["page-head", { "has-visual": lead && leadStill }]}>
+    <header class:list={["page-head", { "has-aside": topic === "cinema" }]}>
       <div class="page-head-text">
         <h1>{label}</h1>
-        <p class="page-intro">
-          {intro}
-          {topic === "cinema" && (
-            <>
-              {" "}
-              <a href="/cannes/">
-                Find out more about my adventures at the Cannes Film
-                Festival&nbsp;<span class="arrow">→</span>
-              </a>
-            </>
-          )}
-        </p>
+        <p class="page-intro">{intro}</p>
       </div>
-      {lead && leadStill && (
-        <a class="feature" href={postHref(lead)} rel="noreferrer">
-          <span class="feature-image">
-            <img
-              src={tmdbImage("w780", leadStill)}
-              srcset={`${tmdbImage("w780", leadStill)} 780w, ${tmdbImage("w1280", leadStill)} 1280w`}
-              sizes="(min-width: 62em) 34rem, 92vw"
-              alt=""
-              width="1280"
-              height="720"
-              fetchpriority="high"
-            />
-          </span>
-          <span class="feature-label">
-            Latest in {lead.data.publisher} <span class="arrow">↗</span>
-          </span>
-          <span class="feature-title" lang={lead.data.language}>
-            {lead.data.title}
-            {leadLoved && (
-              <span class="row-heart" aria-hidden="true">
-                ♥
+      {topic === "cinema" && (
+        <nav class="index-links" aria-label="Cinema sections">
+          <a href="/cannes/">
+            <span>Festival de Cannes</span>
+            <span class="index-meta">
+              2024–2026
+              <span class="arrow" aria-hidden="true">
+                →
               </span>
-            )}
-          </span>
-          {(lead.data.director ?? directedBy(lead.data.film)) && (
-            <span class="feature-meta">
-              {lead.data.director ?? directedBy(lead.data.film)}
             </span>
-          )}
-        </a>
+          </a>
+          <a href="/reviews/">
+            <span>All reviews</span>
+            <span class="index-meta">
+              {backlog.length}
+              <span class="arrow" aria-hidden="true">
+                →
+              </span>
+            </span>
+          </a>
+        </nav>
       )}
     </header>
 
@@ -134,8 +99,9 @@ const feed = { title: `Aïmen Louafi — ${label}`, href: topicFeedHref(topic) }
         <section class="section" aria-labelledby="press-title">
           <header class="section-head">
             <h2 id="press-title">Published in the press</h2>
+            <p class="section-meta">Le Blog du Cinéma</p>
           </header>
-          <ArticleRows posts={press} lang="en" />
+          <ArticleCards posts={press} lang="en" showDescriptions />
         </section>
 
         {essays.length > 0 && (
@@ -143,48 +109,66 @@ const feed = { title: `Aïmen Louafi — ${label}`, href: topicFeedHref(topic) }
             <header class="section-head">
               <h2 id="essays-title">Essays</h2>
             </header>
-            <ArticleRows posts={essays} lang="en" />
+            <ArticleCards posts={essays} lang="en" />
           </section>
         )}
 
         <Letterboxd />
       </>
+    ) : hasCovers ? (
+      <section class="section" aria-label={label}>
+        <ArticleCards posts={posts} lang="en" showDescriptions />
+      </section>
     ) : posts.length > 0 ? (
-      <ol class="post-list">
-        {posts.map((post) => {
-          const href = postHref(post);
-          const external = isExternal(href);
-          const isPdf = post.data.format === "paper" && href.endsWith(".pdf");
-          return (
-            <li>
-              <a href={href} rel={external ? "noreferrer" : undefined}>
-                <span class="post-title" lang={post.data.language}>
-                  {post.data.title}
-                </span>
-                {post.data.authors && (
-                  <span class="post-byline">
-                    With {post.data.authors.slice(1).join(", ")}
-                  </span>
-                )}
-                <span class="post-meta">
+      <section class="section" aria-label={label}>
+        <ol class="post-list">
+          {posts.map((post) => {
+            const href = postHref(post);
+            const external = isExternal(href);
+            const isPdf = post.data.format === "paper" && href.endsWith(".pdf");
+            return (
+              <li>
+                <a href={href} rel={external ? "noreferrer" : undefined}>
                   <time
+                    class="post-date"
                     datetime={post.data.publishedAt.toISOString()}
                     lang={post.data.language}
                   >
                     {formatDate(post)}
                   </time>
-                  {" · "}
-                  {post.data.publisher
-                    ? `${post.data.publisher}${isPdf ? " (PDF)" : ""}${external ? " ↗" : ""}`
-                    : external
-                      ? "External ↗"
-                      : `${readingMinutes(post.body)} min read`}
-                </span>
-              </a>
-            </li>
-          );
-        })}
-      </ol>
+                  <span class="post-main">
+                    <span class="post-title" lang={post.data.language}>
+                      {post.data.title}
+                    </span>
+                    {post.data.authors && (
+                      <span class="post-byline">
+                        With {post.data.authors.slice(1).join(", ")}
+                      </span>
+                    )}
+                    {post.data.description && (
+                      <span class="post-desc" lang={post.data.language}>
+                        {post.data.description}
+                      </span>
+                    )}
+                  </span>
+                  <span class="post-source">
+                    {post.data.publisher
+                      ? `${post.data.publisher}${isPdf ? " (PDF)" : ""}`
+                      : external
+                        ? "External"
+                        : `${readingMinutes(post.body)} min`}
+                    {(external || isPdf) && (
+                      <span class="arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    )}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
     ) : (
       <p class="empty-state">Nothing published here yet.</p>
     )}

@@ -265,6 +265,9 @@ const formatDate = (date: string, withYear: boolean) =>
     timeZone: "UTC",
   });
 
+const heartSvg =
+  '<svg class="heart" viewBox="0 0 16 15" width="10" height="9" aria-hidden="true"><path fill="currentColor" d="M8 14.1C3.6 10.9.8 8 .8 4.6.8 2.3 2.5.7 4.7.7c1.5 0 2.7.9 3.3 2.1.6-1.2 1.8-2.1 3.3-2.1 2.2 0 3.9 1.6 3.9 3.9 0 3.4-2.8 6.3-7.2 9.5Z"/></svg>';
+
 // Both renderers return HTML strings so the build and the browser produce
 // exactly the same markup.
 export const renderFilms = (films: Film[]) =>
@@ -276,7 +279,7 @@ export const renderFilms = (films: Film[]) =>
           ? `<span aria-hidden="true">↻</span><span class="visually-hidden">, rewatched</span>`
           : "",
         film.liked
-          ? `<span aria-hidden="true">♥</span><span class="visually-hidden">, liked</span>`
+          ? `${heartSvg}<span class="visually-hidden">, liked</span>`
           : "",
       ]
         .filter(Boolean)
@@ -317,24 +320,31 @@ export const reviewLabel = (text: string) =>
 
 export const renderReviews = (reviews: Review[]) =>
   reviews
-    .map(
-      (review) => `<li class="review">
+    .map((review) => {
+      const meta = [
+        `<span class="film-rating">${ratingHtml(review.rating)}</span>`,
+        `<time datetime="${escapeHtml(review.date)}">${formatDate(review.date, true)}</time>`,
+        review.label ? `<span>${escapeHtml(review.label)}</span>` : "",
+        // Reviews from the live feed link to Letterboxd until the next import.
+        review.slug
+          ? ""
+          : `<span>Letterboxd <span class="arrow" aria-hidden="true">↗</span></span>`,
+      ].filter(Boolean);
+      return `<li class="review">
   <span class="review-poster">${
     review.poster
       ? `<img src="${escapeHtml(review.poster)}" alt="" width="154" height="231" loading="lazy" decoding="async">`
       : ""
   }</span>
   <div class="review-body">
-  ${review.label ? `<p class="review-label">${escapeHtml(review.label)}</p>` : ""}
   <h3 class="review-title"><a href="${escapeHtml(reviewHref(review))}"${review.slug ? "" : ' rel="noreferrer"'}>${escapeHtml(review.title)}<span class="visually-hidden">${review.slug ? ", full review" : ", review on Letterboxd"}</span></a> <span class="review-year">${escapeHtml(review.year)}</span></h3>
-  <p class="review-meta"><span class="film-rating">${ratingHtml(review.rating)}</span><time datetime="${escapeHtml(review.date)}">${formatDate(review.date, true)}</time></p>
+  <p class="review-meta">${meta.join("")}</p>
   ${
     review.spoilers
       ? `<p class="review-excerpt review-spoiler">Contains spoilers.</p>`
       : `<p class="review-excerpt" lang="${review.lang}">${escapeHtml(review.excerpt)}</p>`
   }
-  <p class="review-more" aria-hidden="true">${review.slug ? `Read the review <span class="arrow">→</span>` : `Read on Letterboxd <span class="arrow">↗</span>`}</p>
   </div>
-</li>`,
-    )
+</li>`;
+    })
     .join("");

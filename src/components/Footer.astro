@@ -5,6 +5,24 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
+  <div class="footer-colophon">
+    <p class="footer-copy">
+      © {year} {profile.name}, Paris
+    </p>
+    <p class="footer-credit">
+      <a href="https://www.themoviedb.org" rel="noreferrer">
+        <img
+          src="/assets/img/tmdb.svg"
+          alt="TMDB"
+          width="76"
+          height="10"
+          loading="lazy"
+        />
+      </a>
+      Film posters and stills come from TMDB. This product uses the TMDB API but
+      is not endorsed or certified by TMDB.
+    </p>
+  </div>
   <p class="footer-links">
     <a href={profile.links.linkedin} rel="me noreferrer">
       LinkedIn
@@ -16,21 +34,5 @@ const year = new Date().getFullYear();
       Letterboxd
     </a>
     <a href="/rss.xml">RSS</a>
-  </p>
-  <p class="footer-credit">
-    <a href="https://www.themoviedb.org" rel="noreferrer">
-      <img
-        src="/assets/img/tmdb.svg"
-        alt="TMDB"
-        width="84"
-        height="11"
-        loading="lazy"
-      />
-    </a>
-    Film posters and stills come from TMDB. This product uses the TMDB API but
-    is not endorsed or certified by TMDB.
-  </p>
-  <p class="footer-copy">
-    © {year} {profile.name}, Paris
   </p>
 </footer>

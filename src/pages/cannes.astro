@@ -1,6 +1,6 @@
 ---
-import ArticleRows from "../components/ArticleRows.astro";
-import ReviewRows from "../components/ReviewRows.astro";
+import ArticleCards from "../components/ArticleCards.astro";
+import ReviewGrid from "../components/ReviewGrid.astro";
 import backlog from "../data/letterboxd-reviews.json";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { toReview, type ReviewSource } from "../lib/letterboxd";
@@ -22,7 +22,6 @@ const reviews = (backlog as ReviewSource[]).map((source) => ({
 }));
 
 const sections = editions.map((edition) => {
-  // In the order the films were seen.
   const editionReviews = reviews
     .filter(({ review }) => review.label === `Cannes ${edition.year}`)
     .sort(
@@ -40,12 +39,10 @@ const sections = editions.map((edition) => {
 });
 
 const reviewCount = sections.reduce((n, s) => n + s.reviews.length, 0);
-// Pieces published by media outlets, as opposed to essays on this site.
 const pressCount = sections.reduce(
   (n, s) => n + s.posts.filter((post) => isExternal(postHref(post))).length,
   0,
 );
-// "8 films en 2024, 15 en 2025 et 35 en 2026", oldest first.
 const filmsSeen = new Intl.ListFormat("fr", { type: "conjunction" }).format(
   [...sections]
     .reverse()
@@ -70,7 +67,7 @@ const photoAlt =
   imageAlt={photoAlt}
 >
   <main class="page" id="main">
-    <header class="page-head has-visual">
+    <header class="page-head has-aside">
       <div class="page-head-text">
         <h1>Festival de Cannes</h1>
         <p class="page-intro">
@@ -80,17 +77,39 @@ const photoAlt =
           du Cinéma. J’y ai vu {filmsSeen}.
         </p>
       </div>
+      <nav class="index-links" aria-label="Éditions">
+        {sections.map((edition) => (
+          <a href={`#cannes-${edition.year}`}>
+            <span>
+              {edition.year}
+              <span class="index-sub">
+                {" "}
+                {edition.number}
+                <sup>e</sup>
+              </span>
+            </span>
+            <span class="index-meta">
+              {edition.films} films
+              <span class="arrow arrow-down" aria-hidden="true">
+                ↓
+              </span>
+            </span>
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <figure class="cannes-hero">
       <img
-        class="page-photo"
         src="/assets/img/cannes/palais-2026-1280.webp"
         srcset="/assets/img/cannes/palais-2026-800.webp 800w, /assets/img/cannes/palais-2026-1280.webp 1280w, /assets/img/cannes/palais-2026-2048.webp 2048w"
-        sizes="(min-width: 62em) 34rem, 92vw"
+        sizes="(min-width: 82rem) 82rem, 94vw"
         alt={photoAlt}
-        width="2048"
-        height="1536"
+        width="1280"
+        height="960"
         fetchpriority="high"
       />
-    </header>
+    </figure>
 
     {sections.map((edition) => (
       <section
@@ -106,14 +125,16 @@ const photoAlt =
               <sup>e</sup> édition
             </span>
           </h2>
-          <p class="section-meta">{edition.dates}</p>
+          <p class="section-meta">
+            {edition.dates} · {edition.films} films
+          </p>
         </header>
 
         {edition.posts.length > 0 && (
-          <ArticleRows posts={edition.posts} lang="fr" />
+          <ArticleCards posts={edition.posts} lang="fr" showDescriptions />
         )}
 
-        <ReviewRows items={edition.reviews} lang="fr" />
+        <ReviewGrid items={edition.reviews} lang="fr" />
       </section>
     ))}
   </main>

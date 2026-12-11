@@ -1,0 +1,225 @@
+---
+import Heart from "./Heart.astro";
+import backlog from "../data/letterboxd-reviews.json";
+import { directedBy, film, loved, tmdbImage } from "../lib/films";
+import type { ReviewSource } from "../lib/letterboxd";
+import {
+  formatDate,
+  isExternal,
+  postHref,
+  readingMinutes,
+  type Post,
+} from "../lib/posts";
+
+interface Props {
+  posts: Post[];
+  lang: "en" | "fr";
+  featured?: boolean;
+  showDescriptions?: boolean;
+}
+
+const { posts, lang, featured = false, showDescriptions = false } = Astro.props;
+const french = lang === "fr";
+const ratings = new Map(
+  (backlog as ReviewSource[]).map((review) => [review.slug, review.rating]),
+);
+
+const picture = (post: Post) => {
+  const backdrop = film(post.data.film)?.backdrop;
+  if (backdrop)
+    return {
+      src: tmdbImage("w780", backdrop),
+      srcset: `${tmdbImage("w780", backdrop)} 780w, ${tmdbImage("w1280", backdrop)} 1280w`,
+    };
+  return post.data.cover ? { src: post.data.cover.src } : null;
+};
+
+const hasLead = posts.length === 1 || (featured && posts.length >= 2);
+const leadPost = hasLead ? posts[0] : null;
+const restPosts = hasLead ? posts.slice(1) : posts;
+const gridCols = restPosts.length === 3 ? "cols-3" : "cols-2";
+
+const splitTail = (text: string): [string, string] => {
+  const index = text.lastIndexOf(" ");
+  return index === -1
+    ? ["", text]
+    : [text.slice(0, index + 1), text.slice(index + 1)];
+};
+
+const cardData = (post: Post) => {
+  const href = postHref(post);
+  const external = isExternal(href);
+  const [titleHead, titleTail] = splitTail(post.data.title);
+  return {
+    post,
+    href,
+    external,
+    titleHead,
+    titleTail,
+    image: picture(post),
+    director: post.data.director ?? directedBy(post.data.film),
+    favourite: post.data.favourite || loved(ratings.get(post.data.film ?? "")),
+  };
+};
+---
+
+{leadPost &&
+  (() => {
+    const {
+      post,
+      href,
+      external,
+      titleHead,
+      titleTail,
+      image,
+      director,
+      favourite,
+    } = cardData(leadPost);
+    return (
+      <article class="lead-card">
+        {image && (
+          <span class="card-image">
+            <img
+              src={image.src}
+              srcset={image.srcset}
+              sizes="(min-width: 62em) 48rem, 94vw"
+              alt=""
+              width="1280"
+              height="720"
+              fetchpriority={featured ? "high" : undefined}
+              decoding="async"
+            />
+          </span>
+        )}
+        <div class="lead-card-body">
+          <p class="card-meta">
+            {director && <span>{director}</span>}
+            <span>
+              {external
+                ? (post.data.publisher ??
+                  (french ? "Lien externe" : "External"))
+                : `${readingMinutes(post.body)} min`}
+              {external && (
+                <span class="arrow" aria-hidden="true">
+                  ↗
+                </span>
+              )}
+            </span>
+            <time
+              datetime={post.data.publishedAt.toISOString()}
+              lang={post.data.language}
+            >
+              {formatDate(post)}
+            </time>
+          </p>
+          <h3 class="lead-card-heading">
+            <a
+              class="card-title"
+              href={href}
+              rel={external ? "noreferrer" : undefined}
+              lang={post.data.language}
+            >
+              {favourite ? (
+                <>
+                  {titleHead}
+                  <span class="nowrap">
+                    {titleTail}
+                    <Heart {lang} />
+                  </span>
+                </>
+              ) : (
+                post.data.title
+              )}
+            </a>
+          </h3>
+          {post.data.description && (
+            <p class="card-desc" lang={post.data.language}>
+              {post.data.description}
+            </p>
+          )}
+        </div>
+      </article>
+    );
+  })()}
+
+{restPosts.length > 0 && (
+  <ul class:list={["cards", gridCols]}>
+    {restPosts.map((item) => {
+      const {
+        post,
+        href,
+        external,
+        titleHead,
+        titleTail,
+        image,
+        director,
+        favourite,
+      } = cardData(item);
+      return (
+        <li class="card">
+          {image && (
+            <span class="card-image">
+              <img
+                src={image.src}
+                srcset={image.srcset}
+                sizes={
+                  restPosts.length === 3
+                    ? "(min-width: 62em) 26rem, 94vw"
+                    : "(min-width: 62em) 39rem, 94vw"
+                }
+                alt=""
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+          )}
+          <a
+            class="card-title"
+            href={href}
+            rel={external ? "noreferrer" : undefined}
+            lang={post.data.language}
+          >
+            {favourite ? (
+              <>
+                {titleHead}
+                <span class="nowrap">
+                  {titleTail}
+                  <Heart {lang} />
+                </span>
+              </>
+            ) : (
+              post.data.title
+            )}
+          </a>
+          {showDescriptions && post.data.description && (
+            <p class="card-desc" lang={post.data.language}>
+              {post.data.description}
+            </p>
+          )}
+          <p class="card-meta">
+            {director && <span>{director}</span>}
+            <span>
+              {external
+                ? (post.data.publisher ??
+                  (french ? "Lien externe" : "External"))
+                : `${readingMinutes(post.body)} min`}
+              {external && (
+                <span class="arrow" aria-hidden="true">
+                  ↗
+                </span>
+              )}
+            </span>
+            <time
+              datetime={post.data.publishedAt.toISOString()}
+              lang={post.data.language}
+            >
+              {formatDate(post)}
+            </time>
+          </p>
+        </li>
+      );
+    })}
+  </ul>
+)}

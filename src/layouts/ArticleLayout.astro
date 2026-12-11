@@ -14,6 +14,8 @@ interface Props {
   deck?: string | null | undefined;
   details?: { value: string; spoken?: string }[] | undefined;
   back?: { href: string; label: string } | undefined;
+  // A link shown at the end of the meta line, such as the Cannes edition.
+  context?: { href: string; label: string } | undefined;
   section?: Section | undefined;
 }
 
@@ -28,6 +30,7 @@ const {
   deck = description,
   details = [],
   back = { href: topicHref(topic), label: topicPages[topic].label },
+  context,
   section = topic,
 } = Astro.props;
 const french = language === "fr";
@@ -49,9 +52,6 @@ const date = publishedAt.toLocaleDateString(french ? "fr-FR" : "en-GB", {
 >
   <main class="page" id="main">
     <header class="article-header">
-      <p class="article-kicker">
-        <a href={back.href}>{back.label}</a>
-      </p>
       <h1>{title}</h1>
       {deck && <p class="article-deck">{deck}</p>}
       <p class="article-meta">
@@ -73,6 +73,12 @@ const date = publishedAt.toLocaleDateString(french ? "fr-FR" : "en-GB", {
           <>
             <span aria-hidden="true"> · </span>
             {minutes} {french ? "min de lecture" : "min read"}
+          </>
+        )}
+        {context && (
+          <>
+            <span aria-hidden="true"> · </span>
+            <a href={context.href}>{context.label}</a>
           </>
         )}
       </p>

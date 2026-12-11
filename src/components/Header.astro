@@ -34,26 +34,28 @@ const items = [
 ---
 
 <header class="site-header">
-  <a
-    class="site-name"
-    href="/"
-    aria-current={current === "home" ? "page" : undefined}
-  >
-    <img
-      class="seal"
-      src="/assets/img/seal.svg"
-      alt=""
-      width="36"
-      height="36"
-    />
-    <span>Aïmen Louafi</span>
-  </a>
-  <nav class="site-nav" aria-label="Primary">
-    {items.map(({ key, href, label, long }) => (
-      <a href={href} aria-current={current === key ? "page" : undefined}>
-        {label}
-        {long && <span class="nav-long">&nbsp;{long}</span>}
-      </a>
-    ))}
-  </nav>
+  <div class="header-inner">
+    <a
+      class="site-name"
+      href="/"
+      aria-current={current === "home" ? "page" : undefined}
+    >
+      <img
+        class="seal"
+        src="/assets/img/seal.svg"
+        alt=""
+        width="32"
+        height="32"
+      />
+      <span>Aïmen Louafi</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      {items.map(({ key, href, label, long }) => (
+        <a href={href} aria-current={current === key ? "page" : undefined}>
+          {label}
+          {long && <span class="nav-long">&nbsp;{long}</span>}
+        </a>
+      ))}
+    </nav>
+  </div>
 </header>

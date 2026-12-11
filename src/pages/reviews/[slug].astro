@@ -87,6 +87,11 @@ const deck = [directedBy(source.slug), source.year].filter(Boolean).join(" · ")
       ? { href: `/cannes/#cannes-${edition}`, label: `Cannes ${edition}` }
       : { href: "/reviews/", label: "Reviews" }
   }
+  context={
+    edition
+      ? { href: `/cannes/#cannes-${edition}`, label: `Cannes ${edition}` }
+      : undefined
+  }
 >
   {still && (
     <figure

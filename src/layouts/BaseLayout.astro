@@ -3,9 +3,8 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import { profile } from "../data/profile";
 import type { Section } from "../lib/posts";
-// The optical size axis gives large titles the sharper display cut.
-import "@fontsource-variable/newsreader/opsz.css";
-import "@fontsource-variable/newsreader/opsz-italic.css";
+import "@fontsource-variable/schibsted-grotesk/wght.css";
+import "@fontsource-variable/schibsted-grotesk/wght-italic.css";
 import "../styles/global.css";
 
 interface Props {
@@ -59,7 +58,16 @@ const personSchema = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#141412" />
+    <meta
+      name="theme-color"
+      content="#f6f6f5"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0c0c0c"
+      media="(prefers-color-scheme: dark)"
+    />
     <meta name="description" content={description} />
     <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:title" content={title} />
