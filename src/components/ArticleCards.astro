@@ -16,10 +16,19 @@ interface Props {
   lang: "en" | "fr";
   featured?: boolean;
   showDescriptions?: boolean;
+  showLanguage?: boolean;
 }
 
-const { posts, lang, featured = false, showDescriptions = false } = Astro.props;
+const {
+  posts,
+  lang,
+  featured = false,
+  showDescriptions = false,
+  showLanguage = lang === "en",
+} = Astro.props;
 const french = lang === "fr";
+const langLabel = (code: "en" | "fr") =>
+  code === "fr" ? "In French" : "In English";
 const ratings = new Map(
   (backlog as ReviewSource[]).map((review) => [review.slug, review.rating]),
 );
@@ -93,12 +102,24 @@ const cardData = (post: Post) => {
         )}
         <div class="lead-card-body">
           <p class="card-meta">
+            {showLanguage && (
+              <span
+                class="lang-tag"
+                lang="en"
+                title={langLabel(post.data.language)}
+                aria-label={langLabel(post.data.language)}
+              >
+                {post.data.language.toUpperCase()}
+              </span>
+            )}
             {director && <span>{director}</span>}
             <span>
               {external
                 ? (post.data.publisher ??
                   (french ? "Lien externe" : "External"))
-                : `${readingMinutes(post.body)} min`}
+                : post.id === "top-films-2026"
+                  ? "10 films · 5 mentions"
+                  : `${readingMinutes(post.body)} min`}
               {external && (
                 <span class="arrow" aria-hidden="true">
                   ↗
@@ -199,12 +220,24 @@ const cardData = (post: Post) => {
             </p>
           )}
           <p class="card-meta">
+            {showLanguage && (
+              <span
+                class="lang-tag"
+                lang="en"
+                title={langLabel(post.data.language)}
+                aria-label={langLabel(post.data.language)}
+              >
+                {post.data.language.toUpperCase()}
+              </span>
+            )}
             {director && <span>{director}</span>}
             <span>
               {external
                 ? (post.data.publisher ??
                   (french ? "Lien externe" : "External"))
-                : `${readingMinutes(post.body)} min`}
+                : post.id === "top-films-2026"
+                  ? "10 films · 5 mentions"
+                  : `${readingMinutes(post.body)} min`}
               {external && (
                 <span class="arrow" aria-hidden="true">
                   ↗

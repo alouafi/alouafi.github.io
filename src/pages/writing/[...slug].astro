@@ -1,5 +1,6 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
+import TopFilms2026 from "../../components/TopFilms2026.astro";
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { readingMinutes } from "../../lib/posts";
 
@@ -21,16 +22,24 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const hasBody =
+  (post.body ?? "").replace(/<!--[\s\S]*?-->/g, "").trim().length > 0;
 ---
 
-<ArticleLayout
-  title={post.data.title}
-  description={post.data.description}
-  publishedAt={post.data.publishedAt}
-  language={post.data.language}
-  topic={post.data.topic}
-  minutes={readingMinutes(post.body)}
-  cover={post.data.cover}
->
-  <Content />
-</ArticleLayout>
+{post.id === "top-films-2026" ? (
+  <TopFilms2026 post={post} hasRecap={hasBody}>
+    <Content />
+  </TopFilms2026>
+) : (
+  <ArticleLayout
+    title={post.data.title}
+    description={post.data.description}
+    publishedAt={post.data.publishedAt}
+    language={post.data.language}
+    topic={post.data.topic}
+    minutes={readingMinutes(post.body)}
+    cover={post.data.cover}
+  >
+    <Content />
+  </ArticleLayout>
+)}

@@ -152,6 +152,16 @@ const feed = { title: `Aïmen Louafi — ${label}`, href: topicFeedHref(topic) }
                     )}
                   </span>
                   <span class="post-source">
+                    <span
+                      class="lang-tag"
+                      lang="en"
+                      aria-label={
+                        post.data.language === "fr" ? "In French" : "In English"
+                      }
+                    >
+                      {post.data.language.toUpperCase()}
+                    </span>
+                    <span aria-hidden="true">&nbsp;·&nbsp;</span>
                     {post.data.publisher
                       ? `${post.data.publisher}${isPdf ? " (PDF)" : ""}`
                       : external

@@ -223,6 +223,9 @@ h3 {
 }
 
 .site-nav a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
   padding-block: 0.2rem;
   color: var(--muted);
   text-decoration: none;
@@ -235,10 +238,34 @@ h3 {
 
 .site-nav a[aria-current="page"] {
   color: var(--ink);
+}
+
+.site-nav a[aria-current="page"] .nav-label {
   text-decoration: underline;
   text-decoration-color: var(--ink);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.45em;
+}
+
+.nav-lang {
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 550;
+  letter-spacing: 0.05em;
+  opacity: 0.72;
+}
+
+.site-nav a:hover .nav-lang,
+.site-nav a[aria-current="page"] .nav-lang {
+  color: var(--ink);
+  opacity: 0.85;
+}
+
+.lang-tag {
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
 }
 
 .page {
@@ -632,7 +659,7 @@ h3 {
 
 /* Middle-dot metadata separators that hide cleanly on line wraps. */
 :is(.card-meta, .poster-meta, .review-meta) {
-  --dot: 1.05em;
+  --dot: 0.92rem;
   gap: 0;
   margin-inline-start: calc(-1 * var(--dot));
   clip-path: inset(-0.5em -0.5em -0.5em var(--dot));
@@ -648,6 +675,8 @@ h3 {
   top: 0;
   left: 0;
   width: var(--dot);
+  color: var(--muted);
+  font-weight: 400;
   content: "·";
   text-align: center;
 }
@@ -1402,7 +1431,12 @@ h3 {
   .site-nav {
     width: 100%;
     justify-content: space-between;
-    gap: 0.35rem 0.75rem;
+    gap: 0.35rem 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .nav-lang {
+    font-size: 0.6rem;
   }
 
   .poster-grid {

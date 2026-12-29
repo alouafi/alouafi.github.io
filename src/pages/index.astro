@@ -18,6 +18,9 @@ const latest = (await getPublishedPosts()).slice(0, 4);
         <a href={topicHref("cinema")}>
           <span>Film criticism</span>
           <span class="index-meta">
+            <span class="lang-tag" aria-label="in French">
+              FR
+            </span>
             <span class="arrow" aria-hidden="true">
               →
             </span>
@@ -26,6 +29,10 @@ const latest = (await getPublishedPosts()).slice(0, 4);
         <a href="/cannes/">
           <span>Festival de Cannes</span>
           <span class="index-meta">
+            <span class="lang-tag" aria-label="in French">
+              FR
+            </span>
+            <span aria-hidden="true">&nbsp;·&nbsp;</span>
             2024–2026
             <span class="arrow" aria-hidden="true">
               →
@@ -35,6 +42,10 @@ const latest = (await getPublishedPosts()).slice(0, 4);
         <a href="/reviews/">
           <span>Film reviews</span>
           <span class="index-meta">
+            <span class="lang-tag" aria-label="in French">
+              FR
+            </span>
+            <span aria-hidden="true">&nbsp;·&nbsp;</span>
             {backlog.length}
             <span class="arrow" aria-hidden="true">
               →
