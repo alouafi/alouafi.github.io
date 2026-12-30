@@ -255,10 +255,10 @@ export const stars = (rating: number) =>
 const ratingHtml = (rating: number | null) =>
   rating === null
     ? ""
-    : `<span aria-hidden="true">${stars(rating)}</span><span class="visually-hidden">Rated ${rating} out of 5</span>`;
+    : `<span aria-hidden="true">${stars(rating)}</span><span class="visually-hidden">Noté ${String(rating).replace(".", ",")} sur 5</span>`;
 
 const formatDate = (date: string, withYear: boolean) =>
-  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
+  new Date(`${date}T00:00:00Z`).toLocaleDateString("fr-FR", {
     day: "2-digit",
     month: "short",
     ...(withYear ? { year: "numeric" } : {}),
@@ -276,10 +276,10 @@ export const renderFilms = (films: Film[]) =>
       const meta = [
         ratingHtml(film.rating),
         film.rewatch
-          ? `<span aria-hidden="true">↻</span><span class="visually-hidden">, rewatched</span>`
+          ? `<span aria-hidden="true">↻</span><span class="visually-hidden">, revu</span>`
           : "",
         film.liked
-          ? `${heartSvg}<span class="visually-hidden">, liked</span>`
+          ? `${heartSvg}<span class="visually-hidden">, coup de cœur</span>`
           : "",
       ]
         .filter(Boolean)
@@ -337,11 +337,11 @@ export const renderReviews = (reviews: Review[]) =>
       : ""
   }</span>
   <div class="review-body">
-  <h3 class="review-title"><a href="${escapeHtml(reviewHref(review))}"${review.slug ? "" : ' rel="noreferrer"'}>${escapeHtml(review.title)}<span class="visually-hidden">${review.slug ? ", full review" : ", review on Letterboxd"}</span></a> <span class="review-year">${escapeHtml(review.year)}</span></h3>
+  <h3 class="review-title"><a href="${escapeHtml(reviewHref(review))}"${review.slug ? "" : ' rel="noreferrer"'}>${escapeHtml(review.title)}<span class="visually-hidden">${review.slug ? ", critique complète" : ", critique sur Letterboxd"}</span></a> <span class="review-year">${escapeHtml(review.year)}</span></h3>
   <p class="review-meta">${meta.join("")}</p>
   ${
     review.spoilers
-      ? `<p class="review-excerpt review-spoiler">Contains spoilers.</p>`
+      ? `<p class="review-excerpt review-spoiler">Contient des spoilers.</p>`
       : `<p class="review-excerpt" lang="${review.lang}">${escapeHtml(review.excerpt)}</p>`
   }
   </div>

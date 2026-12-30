@@ -28,7 +28,7 @@ export type Section = "home" | Topic | "reviews" | "cannes";
 
 // Each topic has its own listing page, in this order in the navigation.
 export const topicPages = {
-  cinema: { slug: "cinema", label: "Cinema" },
+  cinema: { slug: "cinema", label: "Cinéma" },
   tech: { slug: "tech", label: "Tech" },
   notes: { slug: "other", label: "Other" },
 } as const satisfies Record<Topic, { slug: string; label: string }>;

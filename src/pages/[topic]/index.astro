@@ -25,9 +25,9 @@ export function getStaticPaths() {
   const pages = {
     cinema: {
       intro:
-        "Film criticism, mostly in French: pieces published in Le Blog du Cinéma, essays, and my Letterboxd reviews.",
+        "Critiques de cinéma : articles parus sur Le Blog du Cinéma, essais et critiques Letterboxd.",
       description:
-        "Film criticism by Aïmen Louafi, mostly in French: pieces published in Le Blog du Cinéma, essays, and reviews.",
+        "Critiques de cinéma par Aïmen Louafi : articles parus sur Le Blog du Cinéma, essais et critiques Letterboxd.",
     },
     tech: {
       intro: "Articles and papers on AI engineering. Most link to other sites.",
@@ -47,6 +47,7 @@ export function getStaticPaths() {
 
 const { topic, intro, description } = Astro.props;
 const { label } = topicPages[topic];
+const pageLang = topic === "cinema" ? "fr" : "en";
 const posts = (await getPublishedPosts()).filter(
   (post) => post.data.topic === topic,
 );
@@ -62,6 +63,7 @@ const feed = { title: `Aïmen Louafi — ${label}`, href: topicFeedHref(topic) }
   title={`${label} — Aïmen Louafi`}
   {description}
   current={topic}
+  lang={pageLang}
   {feed}
 >
   <main class="page" id="main">
@@ -71,7 +73,7 @@ const feed = { title: `Aïmen Louafi — ${label}`, href: topicFeedHref(topic) }
         <p class="page-intro">{intro}</p>
       </div>
       {topic === "cinema" && (
-        <nav class="index-links" aria-label="Cinema sections">
+        <nav class="index-links" aria-label="Rubriques cinéma">
           <a href="/cannes/">
             <span>Festival de Cannes</span>
             <span class="index-meta">
@@ -82,7 +84,7 @@ const feed = { title: `Aïmen Louafi — ${label}`, href: topicFeedHref(topic) }
             </span>
           </a>
           <a href="/reviews/">
-            <span>All reviews</span>
+            <span>Toutes les critiques</span>
             <span class="index-meta">
               {backlog.length}
               <span class="arrow" aria-hidden="true">
@@ -98,18 +100,18 @@ const feed = { title: `Aïmen Louafi — ${label}`, href: topicFeedHref(topic) }
       <>
         <section class="section" aria-labelledby="press-title">
           <header class="section-head">
-            <h2 id="press-title">Published in the press</h2>
+            <h2 id="press-title">Dans la presse</h2>
             <p class="section-meta">Le Blog du Cinéma</p>
           </header>
-          <ArticleCards posts={press} lang="en" showDescriptions />
+          <ArticleCards posts={press} lang="fr" showDescriptions />
         </section>
 
         {essays.length > 0 && (
           <section class="section" aria-labelledby="essays-title">
             <header class="section-head">
-              <h2 id="essays-title">Essays</h2>
+              <h2 id="essays-title">Essais</h2>
             </header>
-            <ArticleCards posts={essays} lang="en" />
+            <ArticleCards posts={essays} lang="fr" />
           </section>
         )}
 

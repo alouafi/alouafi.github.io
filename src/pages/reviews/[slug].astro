@@ -61,7 +61,9 @@ const deck = [directedBy(source.slug), source.year].filter(Boolean).join(" · ")
   title={source.title}
   description={
     review.excerpt ||
-    `Review of ${source.title} (${source.year}) by Aïmen Louafi.`
+    (french
+      ? `Critique de ${source.title} (${source.year}) par Aïmen Louafi.`
+      : `Review of ${source.title} (${source.year}) by Aïmen Louafi.`)
   }
   publishedAt={new Date(source.date)}
   language={review.lang}
@@ -85,7 +87,7 @@ const deck = [directedBy(source.slug), source.year].filter(Boolean).join(" · ")
   back={
     edition
       ? { href: `/cannes/#cannes-${edition}`, label: `Cannes ${edition}` }
-      : { href: "/reviews/", label: "Reviews" }
+      : { href: "/reviews/", label: "Critiques" }
   }
   context={
     edition

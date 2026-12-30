@@ -26,22 +26,23 @@ const totalLoved = lovedCount(reviews);
 ---
 
 <BaseLayout
-  title="Reviews — Aïmen Louafi"
-  description={`${reviews.length} film reviews by Aïmen Louafi, mostly in French, from ${years.at(-1)} to ${years[0]}.`}
+  title="Critiques — Aïmen Louafi"
+  description={`${reviews.length} critiques de films par Aïmen Louafi, de ${years.at(-1)} à ${years[0]}.`}
   current="reviews"
+  lang="fr"
 >
   <main class="page reviews-archive" id="main" data-reviews-archive>
     <header class="page-head has-aside">
       <div class="page-head-text">
-        <h1>Reviews</h1>
+        <h1>Critiques</h1>
         <p class="page-intro">
-          All {reviews.length} reviews I’ve written on Letterboxd since{" "}
-          {years.at(-1)}, most of them in French. A heart marks the {totalLoved}{" "}
-          films I rated 3.5 out of 5 or more.
+          Les {reviews.length} critiques que j’ai écrites sur Letterboxd depuis{" "}
+          {years.at(-1)}. Un cœur marque les {totalLoved} films notés 3,5 sur 5
+          ou plus.
         </p>
       </div>
       <div class="archive-controls">
-        <nav class="year-jumps" aria-label="Jump to year">
+        <nav class="year-jumps" aria-label="Aller à l’année">
           {byYear.map(({ year, items }) => (
             <a
               href={`#reviews-${year}`}
@@ -56,14 +57,14 @@ const totalLoved = lovedCount(reviews);
             </a>
           ))}
         </nav>
-        <div class="filter-bar" role="group" aria-label="Filter reviews">
+        <div class="filter-bar" role="group" aria-label="Filtrer les critiques">
           <button
             type="button"
             class="filter-btn"
             data-filter-btn="all"
             aria-pressed="true"
           >
-            All <span class="filter-count">{reviews.length}</span>
+            Tout <span class="filter-count">{reviews.length}</span>
           </button>
           <button
             type="button"
@@ -71,7 +72,7 @@ const totalLoved = lovedCount(reviews);
             data-filter-btn="loved"
             aria-pressed="false"
           >
-            Favourites <Heart lang="en" />{" "}
+            Coups de cœur <Heart lang="fr" />{" "}
             <span class="filter-count">{totalLoved}</span>
           </button>
         </div>
@@ -93,7 +94,7 @@ const totalLoved = lovedCount(reviews);
             {items.length} {items.length === 1 ? "film" : "films"}
           </p>
         </header>
-        <ReviewGrid items={items} lang="en" showLabels />
+        <ReviewGrid items={items} lang="fr" showLabels />
       </section>
     ))}
   </main>
