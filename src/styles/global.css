@@ -1290,6 +1290,11 @@ h3 {
 }
 
 .article-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 1.5rem;
   margin-top: 3.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);

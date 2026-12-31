@@ -24,6 +24,10 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const hasBody =
   (post.body ?? "").replace(/<!--[\s\S]*?-->/g, "").trim().length > 0;
+const companion =
+  post.id === "cinema-2026-bilan"
+    ? { href: "/writing/top-films-2026/", label: "Mon top films 2026" }
+    : undefined;
 ---
 
 {post.id === "top-films-2026" ? (
@@ -39,6 +43,8 @@ const hasBody =
     topic={post.data.topic}
     minutes={readingMinutes(post.body)}
     cover={post.data.cover}
+    context={companion}
+    next={companion}
   >
     <Content />
   </ArticleLayout>

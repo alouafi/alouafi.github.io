@@ -74,6 +74,15 @@ const lowerTier = topTen2026.slice(4);
                 </span>
               </span>
             </a>
+            <a href="/writing/cinema-2026-bilan/">
+              <span>Bilan de l’année</span>
+              <span class="t26-jump-meta">
+                Essai
+                <span class="arrow" aria-hidden="true">
+                  →
+                </span>
+              </span>
+            </a>
           </nav>
         </div>
 
@@ -365,6 +374,12 @@ const lowerTier = topTen2026.slice(4);
           ←
         </span>
         Cinéma
+      </a>
+      <a href="/writing/cinema-2026-bilan/">
+        Cinéma 2026 : bilan de l’année
+        <span class="arrow" aria-hidden="true">
+          →
+        </span>
       </a>
     </div>
   </main>
@@ -815,6 +830,11 @@ const lowerTier = topTen2026.slice(4);
 
   /* Back link */
   .t26-back {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem 1.5rem;
     padding-block: clamp(2.5rem, 5vw, 4rem);
   }
 
