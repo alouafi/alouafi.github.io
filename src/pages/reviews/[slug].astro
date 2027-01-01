@@ -7,7 +7,7 @@ import {
   toReview,
   type ReviewSource,
 } from "../../lib/letterboxd";
-import { directedBy, film, tmdbImage } from "../../lib/films";
+import { directedBy, film, filmTitle, tmdbImage } from "../../lib/films";
 import { readingMinutes } from "../../lib/posts";
 
 interface Props {
@@ -27,6 +27,7 @@ const edition = review.label?.match(/^Cannes (\d{4})$/)?.[1];
 
 // Film stills and posters come from TMDB; see npm run fetch:films.
 const info = film(source.slug);
+const title = filmTitle(source.slug, source.title);
 const french = review.lang === "fr";
 const still = info?.backdrop
   ? {
@@ -36,9 +37,7 @@ const still = info?.backdrop
       sizes: "(min-width: 1100px) 1040px, 92vw",
       width: 1280,
       height: 720,
-      alt: french
-        ? `Image du film ${source.title}`
-        : `Still from ${source.title}`,
+      alt: french ? `Image du film ${title}` : `Still from ${title}`,
     }
   : info?.poster
     ? {
@@ -48,9 +47,7 @@ const still = info?.backdrop
         sizes: "22rem",
         width: 500,
         height: 750,
-        alt: french
-          ? `Affiche du film ${source.title}`
-          : `Poster for ${source.title}`,
+        alt: french ? `Affiche du film ${title}` : `Poster for ${title}`,
       }
     : null;
 // "Director · year" under the title.
@@ -58,12 +55,12 @@ const deck = [directedBy(source.slug), source.year].filter(Boolean).join(" · ")
 ---
 
 <ArticleLayout
-  title={source.title}
+  title={title}
   description={
     review.excerpt ||
     (french
-      ? `Critique de ${source.title} (${source.year}) par Aïmen Louafi.`
-      : `Review of ${source.title} (${source.year}) by Aïmen Louafi.`)
+      ? `Critique de ${title} (${source.year}) par Aïmen Louafi.`
+      : `Review of ${title} (${source.year}) by Aïmen Louafi.`)
   }
   publishedAt={new Date(source.date)}
   language={review.lang}

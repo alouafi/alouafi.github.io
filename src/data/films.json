@@ -6,7 +6,8 @@
     "directors": ["Apichatpong Weerasethakul"],
     "backdrop": "/gfBpXPFuvcn5NGTY0Wk6DF8hzvP.jpg",
     "poster": "/8WMmWvr9jWkuKbcFdrckydidTQh.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "A Conversation with the Sun"
   },
   "a-womans-life-2026": {
     "tmdbId": 1258181,
@@ -15,7 +16,8 @@
     "directors": ["Charline Bourgeois-Tacquet"],
     "backdrop": "/rFST4zAaG20VSIxSvYO57nhkkV4.jpg",
     "poster": "/9xAYLvWZGASDKJZjt5XgvD7ugsn.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "La vie d'une femme"
   },
   "across-the-sea-2024": {
     "tmdbId": 1119534,
@@ -24,7 +26,8 @@
     "directors": ["Saïd Hamich"],
     "backdrop": "/jmzLmcRuEqKZEup1n4qK24PiDtK.jpg",
     "poster": "/nU9LCxgBQiDhd2ZQ8JNssW1UBkL.jpg",
-    "match": "manual"
+    "match": "manual",
+    "titleFr": "La Mer au loin"
   },
   "all-of-a-sudden-2026": {
     "tmdbId": 1476614,
@@ -33,7 +36,8 @@
     "directors": ["Ryusuke Hamaguchi"],
     "backdrop": "/yF4vFj0BSle87KSuRLhtT1PPfvs.jpg",
     "poster": "/fgxhBo4elwt89J5k9wzhHSXGQmY.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Soudain"
   },
   "all-we-imagine-as-light-2024": {
     "tmdbId": 927547,
@@ -42,7 +46,8 @@
     "directors": ["Payal Kapadia"],
     "backdrop": "/xrIicBg0Ac4oQ6cwUPKJxwtqhOQ.jpg",
     "poster": "/ruImrzB4POsrgwCMozmOBV67zs5.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "All We Imagine as Light"
   },
   "alpha-2025": {
     "tmdbId": 1284460,
@@ -51,7 +56,8 @@
     "directors": ["Julia Ducournau"],
     "backdrop": "/rakS8RAhKOMIplBi4RbluQg4Xqn.jpg",
     "poster": "/oUZlrGPTAtinic87FF7jIT6EHmN.jpg",
-    "match": "ambiguous"
+    "match": "ambiguous",
+    "titleFr": "Alpha"
   },
   "another-day-2026": {
     "tmdbId": 1507877,
@@ -60,7 +66,8 @@
     "directors": ["Jeanne Herry"],
     "backdrop": "/yLZCngaex5380FB6sEy6o10L9wN.jpg",
     "poster": "/xU8iyvhGQQIU9geuFxPbyNquhdX.jpg",
-    "match": "ambiguous"
+    "match": "ambiguous",
+    "titleFr": "Garance"
   },
   "beating-hearts-2024": {
     "tmdbId": 959604,
@@ -69,7 +76,8 @@
     "directors": ["Gilles Lellouche"],
     "backdrop": "/lBcXozUeABairkTavz3X3ZAtOL0.jpg",
     "poster": "/yu9dRyKcUHTfKcqsomUtpord4t3.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "L'Amour ouf"
   },
   "bitter-christmas-2026": {
     "tmdbId": 1088548,
@@ -78,7 +86,8 @@
     "directors": ["Pedro Almodóvar"],
     "backdrop": "/ppLv2F7dhvI3wxaEoOP1E0OyBPP.jpg",
     "poster": "/kiPGcHX0YT49nrab76G0bqw3gHW.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Autofiction"
   },
   "case-137-2025": {
     "tmdbId": 1294698,
@@ -87,7 +96,8 @@
     "directors": ["Dominik Moll"],
     "backdrop": "/kjKxmpuPIvXjDP4reWCkMaeK2Es.jpg",
     "poster": "/4QL4LcsYX8mdNktst0CnyHQDRLg.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Dossier 137"
   },
   "caught-by-the-tides-2024": {
     "tmdbId": 1136837,
@@ -96,7 +106,8 @@
     "directors": ["Jia Zhangke"],
     "backdrop": "/66yL48TchPZHIRqj5XTtHDfwIUD.jpg",
     "poster": "/vRUsEXHm9iJgXuf8k4BiTLCnUb0.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Les Feux sauvages"
   },
   "drive-my-car-2021": {
     "tmdbId": 758866,
@@ -105,7 +116,8 @@
     "directors": ["Ryusuke Hamaguchi"],
     "backdrop": "/r6aqhlmJmu8Dv5E7QYEruaEXKYm.jpg",
     "poster": "/znXps7wPyYq8UDCfeyO2vfEIeRS.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Drive My Car"
   },
   "eddington-2025": {
     "tmdbId": 648878,
@@ -114,7 +126,8 @@
     "directors": ["Ari Aster"],
     "backdrop": "/znr3SYHph3FtTLpcFTeuMAAJ5mP.jpg",
     "poster": "/4GIqZUgPZ146BhibsPHMHef2nXX.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Eddington"
   },
   "eephus-2024": {
     "tmdbId": 1226777,
@@ -123,7 +136,8 @@
     "directors": ["Carson Lund"],
     "backdrop": "/gDkePcszTeHCiYzaWdv59zkCk4H.jpg",
     "poster": "/zDdzvIVGkAUfUMi7mJykgEu5ynu.jpg",
-    "match": "uncertain"
+    "match": "uncertain",
+    "titleFr": "Eephus, le dernier tour de piste"
   },
   "egoist-2022": {
     "tmdbId": 1027273,
@@ -132,7 +146,8 @@
     "directors": ["Daishi Matsunaga"],
     "backdrop": "/o10cLFQHLssYSdDGzEatkh0kG2m.jpg",
     "poster": "/gNpzt36z9GsYnsgnGpZWqLL07oT.jpg",
-    "match": "manual"
+    "match": "manual",
+    "titleFr": "Egoist"
   },
   "evil-does-not-exist-2023": {
     "tmdbId": 1156125,
@@ -141,7 +156,8 @@
     "directors": ["Ryusuke Hamaguchi"],
     "backdrop": "/dojVTVK4H2Q0tx2A9NJSnI79OPm.jpg",
     "poster": "/lvJflmoOKkb8NLJz7VwFEzmd4d7.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Le mal n'existe pas"
   },
   "fatherland-2026": {
     "tmdbId": 1437696,
@@ -150,7 +166,8 @@
     "directors": ["Paweł Pawlikowski"],
     "backdrop": "/zKoBjLggS4v22a9ZiCvmLaZrht7.jpg",
     "poster": "/oNejN1l69nBF8LdQwy5FkAQZT44.jpg",
-    "match": "ambiguous"
+    "match": "ambiguous",
+    "titleFr": "Fatherland"
   },
   "fjord-2026": {
     "tmdbId": 1401459,
@@ -159,7 +176,8 @@
     "directors": ["Cristian Mungiu"],
     "backdrop": "/rCYzSP07jCA1HuFvrwgaEAPHitT.jpg",
     "poster": "/rhKlzjAJCEKUjxEk1qwr4bgbXlG.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Fjord"
   },
   "fly-on-2023": {
     "tmdbId": 1175932,
@@ -168,7 +186,8 @@
     "directors": ["Takuya Kato"],
     "backdrop": "/rTTxCG3btsxfSMhgAUbwuSxy9OW.jpg",
     "poster": "/8aGvuqpwTnkN0rlRFtgPhHQ5RFg.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "La Mélancolie"
   },
   "four-nights-of-a-dreamer-1971": {
     "tmdbId": 55847,
@@ -177,7 +196,8 @@
     "directors": ["Robert Bresson"],
     "backdrop": "/5kh4VMRflkmlOcvnB0WW2LgbZg9.jpg",
     "poster": "/cVzvJsn2TUEXxRszs2IVFF36hSA.jpg",
-    "match": "uncertain"
+    "match": "uncertain",
+    "titleFr": "Quatre nuits d'un rêveur"
   },
   "full-phil-2026": {
     "tmdbId": 1554364,
@@ -186,7 +206,8 @@
     "directors": ["Quentin Dupieux"],
     "backdrop": "/r4opW3N4pF4KCLSoDMSAf5PI4pr.jpg",
     "poster": "/yHiCY08iWt15PiEaQX1lBSwm1Ze.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Full Phil"
   },
   "gentle-monster-2026": {
     "tmdbId": 1473148,
@@ -195,7 +216,8 @@
     "directors": ["Marie Kreutzer"],
     "backdrop": "/ozpCKXUhZjhH3mM6GzC5dnvXcSF.jpg",
     "poster": "/v7sbP2qv8ezCfo9FOI6DVUXDSaw.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Gentle Monster"
   },
   "good-men-good-women-1995": {
     "tmdbId": 99600,
@@ -204,7 +226,8 @@
     "directors": ["Hou Hsiao-hsien"],
     "backdrop": "/rvbNUvGvINOHiVJhVdn24GwXio8.jpg",
     "poster": "/yMmjIymprpdHrSoentdTaUNqgMG.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Good Men, Good Women"
   },
   "good-valley-stories-2025": {
     "tmdbId": 1457842,
@@ -213,7 +236,8 @@
     "directors": ["José Luis Guerín"],
     "backdrop": "/6xMTahcNVJHTPlJRihXisHGFiDP.jpg",
     "poster": "/fFsXzjNvzmsNdwNwGpiLaIIpavF.jpg",
-    "match": "manual"
+    "match": "manual",
+    "titleFr": "Histoires de la bonne vallée"
   },
   "goodbye-dragon-inn-2003": {
     "tmdbId": 56616,
@@ -222,7 +246,8 @@
     "directors": ["Tsai Ming-liang"],
     "backdrop": "/lch9NDBb4oM0xKNEz0ZN7Mc27MS.jpg",
     "poster": "/js1uTY2FuKspVRQWLudFkEteFI5.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Goodbye, Dragon Inn"
   },
   "her-private-hell-2026": {
     "tmdbId": 1469342,
@@ -231,7 +256,8 @@
     "directors": ["Nicolas Winding Refn"],
     "backdrop": "/hS4FcOM5y71FurkBQgDLTBxmWZh.jpg",
     "poster": "/pyIDpB5iZMRB5PdV9an146QEXAl.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Her Private Hell"
   },
   "here-2023": {
     "tmdbId": 1058032,
@@ -240,7 +266,8 @@
     "directors": ["Bas Devos"],
     "backdrop": "/fEw9lVTbDH92W9JFNx1l6XOw6Go.jpg",
     "poster": "/pIDQ7miG72FEVIiRgGPdxCGv3tW.jpg",
-    "match": "manual"
+    "match": "manual",
+    "titleFr": "Here"
   },
   "honour-of-the-knights-2006": {
     "tmdbId": 85461,
@@ -249,7 +276,8 @@
     "directors": ["Albert Serra"],
     "backdrop": "/nRTd6d8hgYugyqOZ721oxH3tkNa.jpg",
     "poster": "/yfZQrNmU7eKVuuhPJx4Sn0TIMEj.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Honor de cavalleria"
   },
   "hope-2026": {
     "tmdbId": 1058424,
@@ -258,7 +286,8 @@
     "directors": ["Na Hong-jin"],
     "backdrop": "/j96rurZqmBjyY37Fncl3IB0qJNe.jpg",
     "poster": "/6VY1ZKgpsc8CfGsQcCGiYEgHdH0.jpg",
-    "match": "ambiguous"
+    "match": "ambiguous",
+    "titleFr": "Hope"
   },
   "it-was-just-an-accident-2025": {
     "tmdbId": 1456349,
@@ -267,7 +296,8 @@
     "directors": ["Jafar Panahi"],
     "backdrop": "/zhoMwQofjgVec5Sin05hWECJtVQ.jpg",
     "poster": "/eNYGj2DG3n8OrVPTfYunpPW9uas.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Un simple accident"
   },
   "la-gradiva-2026": {
     "tmdbId": 1154730,
@@ -276,7 +306,8 @@
     "directors": ["Marine Atlan"],
     "backdrop": "/aFO0i3bl4d6o0odPix8xgiVsIYT.jpg",
     "poster": "/y6AkOgTEPM9nTJUOeyvHqlf6Bgp.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "La Gradiva"
   },
   "la-venus-electrique-2026": {
     "tmdbId": 1442669,
@@ -285,7 +316,8 @@
     "directors": ["Pierre Salvadori"],
     "backdrop": "/hKV9IrDUAY8jGkvxDgcHyUxjSSW.jpg",
     "poster": "/6mGCyYnuGpxGT3Wx4xuRMV20EEi.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "La Vénus électrique"
   },
   "low-expectations-2026": {
     "tmdbId": 1425487,
@@ -294,7 +326,8 @@
     "directors": ["Eivind Landsvik"],
     "backdrop": "/ddhLCe1gje0mUXTQjrxZkHPlBv1.jpg",
     "poster": "/z27P2PwT72fJvt5q6NdFxOXDjpn.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Low Expectations"
   },
   "megalopolis-2024": {
     "tmdbId": 592831,
@@ -303,7 +336,8 @@
     "directors": ["Francis Ford Coppola"],
     "backdrop": "/1DHbZ1XRvdeXbD2P7W1OJbxqN9b.jpg",
     "poster": "/doVWgLdNyK36nEyyZgVsEWFCO1e.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Megalopolis"
   },
   "millennium-mambo-2001": {
     "tmdbId": 11553,
@@ -312,7 +346,8 @@
     "directors": ["Hou Hsiao-hsien"],
     "backdrop": "/k603HQRxzlSnYAtyz9wNZndaAzg.jpg",
     "poster": "/wSc6tOp1yoAFbZqxG5XVGHcFvRN.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Millennium Mambo"
   },
   "minotaur-2026": {
     "tmdbId": 848700,
@@ -321,7 +356,8 @@
     "directors": ["Andrey Zvyagintsev"],
     "backdrop": "/i5HacpkXOKQ85lfbnMO3jXvAnPy.jpg",
     "poster": "/bM37B5CuMWrPyGPpNsKzTGict4Q.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Minotaure"
   },
   "morrison-2023": {
     "tmdbId": 944689,
@@ -330,7 +366,8 @@
     "directors": ["Phuttiphong Aroonpheng"],
     "backdrop": "/xjcsY2tTHQQf9GRtlB9NxH9lWR1.jpg",
     "poster": "/bbALxa9kLqSVFNrJdNlPjoPKEFb.jpg",
-    "match": "uncertain"
+    "match": "uncertain",
+    "titleFr": "Morrison"
   },
   "motel-destino-2024": {
     "tmdbId": 1161879,
@@ -339,7 +376,8 @@
     "directors": ["Karim Aïnouz"],
     "backdrop": "/lddBFYvk1eMU6fXXs9OvAi8G41s.jpg",
     "poster": "/AbVDQYUzJL9i6ip8fJk5cbwRFrl.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Motel Destino"
   },
   "nagareru-2003": {
     "tmdbId": 875850,
@@ -348,7 +386,8 @@
     "directors": ["Hiroaki Yuasa"],
     "backdrop": null,
     "poster": "/tpTqRNE8a0Dkdb2xZuzHV3F7rRz.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Nagareru"
   },
   "nosferatu-2024": {
     "tmdbId": 426063,
@@ -357,7 +396,8 @@
     "directors": ["Robert Eggers"],
     "backdrop": "/gprjiZWY43vxSKngMha1wfb5TGG.jpg",
     "poster": "/d0B8xDdqBZlzlPEzES8lu5LlNQn.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Nosferatu"
   },
   "nouvelle-vague-2025": {
     "tmdbId": 1254808,
@@ -366,7 +406,8 @@
     "directors": ["Richard Linklater"],
     "backdrop": "/c15Fg4jvclF5VjxCi1mtjUg4a6H.jpg",
     "poster": "/AfE7DZ0DPgme6I58dlYp1Bo9xeN.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Nouvelle Vague"
   },
   "paper-tiger-2026": {
     "tmdbId": 1381273,
@@ -375,7 +416,8 @@
     "directors": ["James Gray"],
     "backdrop": "/1VhgzeA0tBbd7GtAw1d2nL3UUBk.jpg",
     "poster": "/p6oLmq5KmuWY6uRXBQBL2q30jia.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Paper Tiger"
   },
   "parallel-tales-2026": {
     "tmdbId": 1157869,
@@ -384,7 +426,8 @@
     "directors": ["Asghar Farhadi"],
     "backdrop": "/hKWoyatPgWzRMwVU7iBBExHw9n7.jpg",
     "poster": "/eK7CmUQm6cIP8kOekSW0n4a37Am.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Histoires parallèles"
   },
   "parthenope-2024": {
     "tmdbId": 1109255,
@@ -393,7 +436,8 @@
     "directors": ["Paolo Sorrentino"],
     "backdrop": "/fBUaeRfD2mu6T9vNZ1IR3yhccdP.jpg",
     "poster": "/k3BL39ca5pliALDTzUdC9ZIB9gk.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Parthenope"
   },
   "pas-de-deux-1968": {
     "tmdbId": 129303,
@@ -402,7 +446,8 @@
     "directors": ["Norman McLaren"],
     "backdrop": "/2xJ19ASoAuOZNxfDiIZyP390Pjj.jpg",
     "poster": "/nPNSahF0q6xiovqr5dSxDSfd4bj.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Pas de Deux"
   },
   "promised-spaces-2026": {
     "tmdbId": 1510539,
@@ -411,7 +456,8 @@
     "directors": ["Ivan Marković"],
     "backdrop": "/dlOnnKeUBDw3ablRiA5rIW7wvv5.jpg",
     "poster": "/54QKQayOThjIqobAdwoxKVynlIf.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Promised Spaces"
   },
   "renoir-2025": {
     "tmdbId": 1392527,
@@ -420,7 +466,8 @@
     "directors": ["Chie Hayakawa"],
     "backdrop": "/djUkDpqSsdIRa1oi65y0JenKUaC.jpg",
     "poster": "/92pUHLbUXJd61xUSzfEiNtrVVZy.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Renoir"
   },
   "resurrection-2025": {
     "tmdbId": 878608,
@@ -429,7 +476,8 @@
     "directors": ["Bi Gan"],
     "backdrop": "/gry8VX2ssomFFv0ogcmlv3ZGUWd.jpg",
     "poster": "/4asJAxshXzQriox6tnIoEnWN1nu.jpg",
-    "match": "ambiguous"
+    "match": "ambiguous",
+    "titleFr": "Résurrection"
   },
   "rewind-barcelona-2026": {
     "tmdbId": 1670376,
@@ -438,7 +486,8 @@
     "directors": ["Paul Nouhet"],
     "backdrop": "/dRtgP0SUHcIQNZuzU4PzUlYmzOd.jpg",
     "poster": "/azYGOnT0gP0GDjoZIIM3nK6PHmf.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Barça Zou"
   },
   "robot-carnival-1987": {
     "tmdbId": 33441,
@@ -457,7 +506,8 @@
     ],
     "backdrop": "/iV6G3qnnEsZ1CsHXjxoXNBeKMw6.jpg",
     "poster": "/2DTREQNErBYtZd1isRqdqNbbXA8.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Robot Carnival"
   },
   "romeria-2025": {
     "tmdbId": 1182861,
@@ -466,7 +516,8 @@
     "directors": ["Carla Simón"],
     "backdrop": "/iwma2WVMn1IWS9cT0CpvOYTBTHe.jpg",
     "poster": "/rkCHBDGgc6UW9ETyTWZ0RiEiten.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Romería"
   },
   "run-lola-run-1998": {
     "tmdbId": 104,
@@ -475,7 +526,8 @@
     "directors": ["Tom Tykwer"],
     "backdrop": "/wRcm3iwi4BeMN59U4fjO7u3dOVI.jpg",
     "poster": "/v0giIi4bTILVhNhJajet3WWY3FA.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Cours, Lola, cours"
   },
   "sentimental-value-2025": {
     "tmdbId": 1124566,
@@ -484,7 +536,8 @@
     "directors": ["Joachim Trier"],
     "backdrop": "/mDIMSMXFkOXUyQ2lnmeBu6kDUCH.jpg",
     "poster": "/AcbS8VMysrTpG9r4dgK1oyLsKYn.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Valeur sentimentale"
   },
   "sheep-in-the-box-2026": {
     "tmdbId": 1553969,
@@ -493,7 +546,8 @@
     "directors": ["Hirokazu Kore-eda"],
     "backdrop": "/cwoCKD5DVfb4vs4bDCyWkvE3frc.jpg",
     "poster": "/sxAwnj01pLfDBTA4WobJtJw7y9q.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Le Fils idéal"
   },
   "sirat-2025": {
     "tmdbId": 1151272,
@@ -502,7 +556,8 @@
     "directors": ["Óliver Laxe"],
     "backdrop": "/kOUV5WbisWMg56d8eB45ZHEVxYq.jpg",
     "poster": "/bzBtsLi17rK4G6kDvOXfUZfAhca.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Sirāt"
   },
   "sophia-antipolis-2018": {
     "tmdbId": 537868,
@@ -511,7 +566,8 @@
     "directors": ["Virgil Vernier"],
     "backdrop": "/v6gyr16oFPfIIdEEpP9nQ631xdO.jpg",
     "poster": "/uSiwLUV0vWHUDdON0k1SppgTgbM.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Sophia Antipolis"
   },
   "sound-of-falling-2025": {
     "tmdbId": 1221061,
@@ -520,7 +576,8 @@
     "directors": ["Mascha Schilinski"],
     "backdrop": "/cXr5YOMJKZBkokgNogHjEyFZLc6.jpg",
     "poster": "/5hLiXAqZ3xTHExOIsxYANIswBjZ.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Les Échos du passé"
   },
   "stranger-eyes-2024": {
     "tmdbId": 948184,
@@ -529,7 +586,8 @@
     "directors": ["Yeo Siew Hua"],
     "backdrop": "/1beVQxKqtRkEwl3gY9TVXwnCrdp.jpg",
     "poster": "/jK51OD6pW41aHL1nyIqbj2jqTVZ.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Stranger Eyes"
   },
   "summer-palace-2006": {
     "tmdbId": 17422,
@@ -538,7 +596,8 @@
     "directors": ["Lou Ye"],
     "backdrop": "/e6nfLRMMkYyROF9YIhLYDJVlib4.jpg",
     "poster": "/kr0UdRRdjZigVfdYoik9kPy97hk.jpg",
-    "match": "manual"
+    "match": "manual",
+    "titleFr": "Une Jeunesse chinoise"
   },
   "taboo-1999": {
     "tmdbId": 20617,
@@ -547,7 +606,8 @@
     "directors": ["Nagisa Ōshima"],
     "backdrop": "/48z4fEXAVwYXUnp8SVuQ94ohsRl.jpg",
     "poster": "/jJxYFrbWhgK2FCjUDWZAkqlXX8.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Tabou"
   },
   "thanks-for-coming-2026": {
     "tmdbId": 1670563,
@@ -556,7 +616,8 @@
     "directors": ["Alain Cavalier"],
     "backdrop": "/uxUwpYPlFSidyaF7g4NyZvpoksE.jpg",
     "poster": "/sg8u5F3cTrDl6UM0InfbXwVlkeL.jpg",
-    "match": "letterboxd"
+    "match": "letterboxd",
+    "titleFr": "Merci d'être venu"
   },
   "the-beloved-2026": {
     "tmdbId": 1074074,
@@ -565,7 +626,8 @@
     "directors": ["Rodrigo Sorogoyen"],
     "backdrop": "/pXtbTukWUFdkQmYydHihDceDFcU.jpg",
     "poster": "/whk02IOeEHz8KCYZGm3fF92zg0v.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "L'Être aimé"
   },
   "the-birthday-party-2026": {
     "tmdbId": 1191818,
@@ -574,7 +636,8 @@
     "directors": ["Léa Mysius"],
     "backdrop": "/3vt3M9IrUvuH4E93ZlZpWvtxX3V.jpg",
     "poster": "/7prAuNDsQPUlHKyXiYNkuofyi0G.jpg",
-    "match": "manual"
+    "match": "manual",
+    "titleFr": "Histoires de la nuit"
   },
   "the-breaking-ice-2023": {
     "tmdbId": 923150,
@@ -583,7 +646,8 @@
     "directors": ["Anthony Chen"],
     "backdrop": "/ptzhZVIQ9wKV2kdAJB9ts7CIlLs.jpg",
     "poster": "/nBGYXCiXhHBNmgvFY7aKrmbXCdv.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Un hiver à Yanji"
   },
   "the-dreamed-adventure-2026": {
     "tmdbId": 1013822,
@@ -592,7 +656,8 @@
     "directors": ["Valeska Grisebach"],
     "backdrop": "/pyyLuwfGtpO3Ki0KOBx44nK538n.jpg",
     "poster": "/aC2YiLDDs89mmb2n6Na0NbPKi0j.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "L’aventure rêvée"
   },
   "the-history-of-sound-2025": {
     "tmdbId": 891584,
@@ -601,7 +666,8 @@
     "directors": ["Oliver Hermanus"],
     "backdrop": "/e13Io18jl6p5UiS5Cxhug9ptTPU.jpg",
     "poster": "/55of0Vy7m32hSRZKsCyyDjZn4AC.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Le Son des souvenirs"
   },
   "the-little-sister-2025": {
     "tmdbId": 961077,
@@ -610,7 +676,8 @@
     "directors": ["Hafsia Herzi"],
     "backdrop": "/vzIKxaav4Q5KBDDfYpphMzRQEOG.jpg",
     "poster": "/gzTNITDGOjgrd3QPJfuqSYCjDls.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "La Petite Dernière"
   },
   "the-man-i-love-2026": {
     "tmdbId": 1458914,
@@ -619,7 +686,8 @@
     "directors": ["Ira Sachs"],
     "backdrop": "/j1GkbYR0qS3eI1RGsWfu4rSwQgk.jpg",
     "poster": "/bUVI5ZPt4KhrS0B8WIzbutkBs39.jpg",
-    "match": "manual"
+    "match": "manual",
+    "titleFr": "The Man I Love"
   },
   "the-mastermind-2025": {
     "tmdbId": 1352624,
@@ -628,7 +696,8 @@
     "directors": ["Kelly Reichardt"],
     "backdrop": "/cfnrMVUAGOIMoxH5aXg1nBXR8xk.jpg",
     "poster": "/oPaEQ3m4zHOzIAstgXCZZtzcHTL.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "The Mastermind"
   },
   "the-secret-agent-2025": {
     "tmdbId": 1220564,
@@ -637,7 +706,8 @@
     "directors": ["Kleber Mendonça Filho"],
     "backdrop": "/eeGRpU64sIrRApjWXvTpK5Lep2K.jpg",
     "poster": "/rZqolYhxMEe6TZZTjSmFw9crDTD.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "L'Agent secret"
   },
   "the-seed-of-the-sacred-fig-2024": {
     "tmdbId": 1278263,
@@ -646,7 +716,8 @@
     "directors": ["Mohammad Rasoulof"],
     "backdrop": "/zqZzYVE4DWv92xrYSCEELPcLnUP.jpg",
     "poster": "/ifOazNzv2cNJ5CQjMV7cPXG2Lmy.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Les Graines du figuier sauvage"
   },
   "the-substance-2024": {
     "tmdbId": 933260,
@@ -655,7 +726,8 @@
     "directors": ["Coralie Fargeat"],
     "backdrop": "/bVSOgrxasVJF6V71T7v2KfBRSzu.jpg",
     "poster": "/lqoMzCcZYEFK729d6qzt349fB4o.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "The Substance"
   },
   "the-things-of-life-1970": {
     "tmdbId": 3423,
@@ -664,7 +736,8 @@
     "directors": ["Claude Sautet"],
     "backdrop": "/tlrIYO67FDjnHEJNXpmhVVJGO45.jpg",
     "poster": "/nC3b7VV5YcSkAF6WteQL8EF4lme.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Les Choses de la vie"
   },
   "the-time-to-live-and-the-time-to-die-1985": {
     "tmdbId": 45999,
@@ -673,7 +746,8 @@
     "directors": ["Hou Hsiao-hsien"],
     "backdrop": "/6SO3WcfmoByOt0SBB7tOCmPtkVF.jpg",
     "poster": "/7yFSUy939rX5CncqieINpajnM3q.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Un temps pour vivre, un temps pour mourir"
   },
   "the-unknown-2026": {
     "tmdbId": 1182935,
@@ -682,7 +756,8 @@
     "directors": ["Arthur Harari"],
     "backdrop": "/7OVnWBnwmDd2YmTOTzj0T8dg1la.jpg",
     "poster": "/888ksoUkfKSBJHxKp6M9sYpJhv2.jpg",
-    "match": "ambiguous"
+    "match": "ambiguous",
+    "titleFr": "L'Inconnue"
   },
   "titanic-ocean-2026": {
     "tmdbId": 1000843,
@@ -691,7 +766,8 @@
     "directors": ["Konstantina Kotzamani"],
     "backdrop": "/nafaHRX4H386m7GXQYmt9wtDrFR.jpg",
     "poster": "/1tv0zJ5fPtvll6VX1dZLtLTP7dJ.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Titanic Ocean"
   },
   "two-prosecutors-2025": {
     "tmdbId": 1257406,
@@ -700,7 +776,8 @@
     "directors": ["Sergei Loznitsa"],
     "backdrop": "/3bFyBL1gFghrWH3FG0wNwZc1BGp.jpg",
     "poster": "/wV8A0YX9bVJ7CGnUAqDJtyYv6C2.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Deux procureurs"
   },
   "uzumaki-2024": {
     "tmdbId": 93241,
@@ -718,7 +795,8 @@
     ],
     "backdrop": "/9VF97vk4WPOAZ9s8nqK3PJYJgnN.jpg",
     "poster": "/wtQIgqEQEIQnNqLVGTShUf7qLap.jpg",
-    "match": "manual"
+    "match": "manual",
+    "titleFr": "Spirale"
   },
   "vertiginous-2026": {
     "tmdbId": 1668499,
@@ -727,7 +805,8 @@
     "directors": ["Quentin Dupieux"],
     "backdrop": "/hMKAPLiacrrqRXlHGMyyIosfjzr.jpg",
     "poster": "/qO8nc3cSjzGduaC0deh8gBRKK9Z.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Le Vertige"
   },
   "victorian-psycho-2026": {
     "tmdbId": 1379486,
@@ -736,7 +815,8 @@
     "directors": ["Zachary Wigon"],
     "backdrop": "/92FSzMpBSkMH59ZCDz9tUjIWKAS.jpg",
     "poster": "/9LHVZevgdsdbjJdkFr6bk9EwX7q.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Victorian Psycho"
   },
   "when-the-night-falls-2026": {
     "tmdbId": 1506476,
@@ -745,7 +825,8 @@
     "directors": ["Daniel Auteuil"],
     "backdrop": "/pn59n6kKGF0BQ05St0qk5ha8bSi.jpg",
     "poster": "/qUAfZLeygsrCpVooaTlPaeYEIRp.jpg",
-    "match": "uncertain"
+    "match": "uncertain",
+    "titleFr": "La Troisième nuit"
   },
   "woman-and-child-2025": {
     "tmdbId": 1430386,
@@ -754,7 +835,8 @@
     "directors": ["Saeed Roustaee"],
     "backdrop": "/pSvZcHQtgwCmyUrR265AHbmi5x9.jpg",
     "poster": "/ucDOgWEfQK014P1CoHdfdL6jO4t.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "Woman and Child"
   },
   "women-on-trial-2026": {
     "tmdbId": 1003494,
@@ -763,6 +845,7 @@
     "directors": ["Lauriane Escaffre", "Yvo Muller"],
     "backdrop": "/rIxB1b3nBfjxP0nHrWyjJArcVwa.jpg",
     "poster": "/fArOu0NgRfth0zH5YqRu1os478v.jpg",
-    "match": "exact"
+    "match": "exact",
+    "titleFr": "L’Affaire Marie-Claire"
   }
 }

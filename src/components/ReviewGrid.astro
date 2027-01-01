@@ -1,6 +1,6 @@
 ---
 import Heart from "./Heart.astro";
-import { directedBy, loved, posterUrl } from "../lib/films";
+import { directedBy, filmTitle, loved, posterUrl } from "../lib/films";
 import { reviewHref, type Review, type ReviewSource } from "../lib/letterboxd";
 
 interface Props {
@@ -25,7 +25,8 @@ const splitTail = (text: string): [string, string] => {
     const director = directedBy(source.slug);
     const label = showLabels ? review.label : null;
     const isLoved = loved(source.rating);
-    const [head, tail] = splitTail(source.title);
+    const title = filmTitle(source.slug, source.title);
+    const [head, tail] = splitTail(title);
     return (
       <li class="poster-tile" data-loved={isLoved ? "true" : undefined}>
         <span class="poster-image">
@@ -52,7 +53,7 @@ const splitTail = (text: string): [string, string] => {
               </span>
             </>
           ) : (
-            source.title
+            title
           )}
         </a>
         {(director || label) && (

@@ -3,7 +3,7 @@ import Heart from "../../components/Heart.astro";
 import ReviewGrid from "../../components/ReviewGrid.astro";
 import backlog from "../../data/letterboxd-reviews.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { loved } from "../../lib/films";
+import { filmTitle, loved } from "../../lib/films";
 import { toReview, type ReviewSource } from "../../lib/letterboxd";
 
 const reviews = (backlog as ReviewSource[])
@@ -11,7 +11,10 @@ const reviews = (backlog as ReviewSource[])
   .sort(
     (a, b) =>
       b.source.date.localeCompare(a.source.date) ||
-      a.source.title.localeCompare(b.source.title),
+      filmTitle(a.source.slug, a.source.title).localeCompare(
+        filmTitle(b.source.slug, b.source.title),
+        "fr",
+      ),
   );
 const years = [
   ...new Set(reviews.map(({ source }) => source.date.slice(0, 4))),

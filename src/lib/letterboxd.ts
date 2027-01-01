@@ -17,6 +17,7 @@ export interface Film {
 export interface ReviewSource {
   slug?: string;
   title: string;
+  displayTitle?: string;
   year: string;
   rating: number | null;
   date: string;
@@ -31,6 +32,7 @@ export interface ReviewSource {
 export interface Review {
   slug: string | null;
   title: string;
+  displayTitle?: string;
   year: string;
   rating: number | null;
   date: string;
@@ -123,6 +125,7 @@ export const toReview = (source: ReviewSource): Review => {
   return {
     slug: source.slug ?? null,
     title: source.title,
+    ...(source.displayTitle ? { displayTitle: source.displayTitle } : {}),
     year: source.year,
     rating: source.rating,
     date: source.date,
@@ -143,11 +146,15 @@ export const latestReviews = (lists: Review[][], limit = 4) => {
   for (const review of lists.flat()) {
     const key = `${review.title}|${review.year}`;
     const current = byFilm.get(key);
-    if (!current || review.date >= current.date)
+    if (!current || review.date >= current.date) {
+      const displayTitle = review.displayTitle ?? current?.displayTitle;
       byFilm.set(key, {
         ...review,
+        slug: review.slug ?? current?.slug ?? null,
+        ...(displayTitle !== undefined ? { displayTitle } : {}),
         poster: review.poster ?? current?.poster ?? null,
       });
+    }
   }
   return [...byFilm.values()]
     .sort((a, b) => b.date.localeCompare(a.date))
@@ -337,7 +344,7 @@ export const renderReviews = (reviews: Review[]) =>
       : ""
   }</span>
   <div class="review-body">
-  <h3 class="review-title"><a href="${escapeHtml(reviewHref(review))}"${review.slug ? "" : ' rel="noreferrer"'}>${escapeHtml(review.title)}<span class="visually-hidden">${review.slug ? ", critique complète" : ", critique sur Letterboxd"}</span></a> <span class="review-year">${escapeHtml(review.year)}</span></h3>
+  <h3 class="review-title"><a href="${escapeHtml(reviewHref(review))}"${review.slug ? "" : ' rel="noreferrer"'}>${escapeHtml(review.displayTitle ?? review.title)}<span class="visually-hidden">${review.slug ? ", critique complète" : ", critique sur Letterboxd"}</span></a> <span class="review-year">${escapeHtml(review.year)}</span></h3>
   <p class="review-meta">${meta.join("")}</p>
   ${
     review.spoilers

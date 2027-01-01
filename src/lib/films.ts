@@ -6,6 +6,7 @@ export interface Film {
   tmdbId: number | null;
   tmdbType?: string;
   tmdbTitle?: string;
+  titleFr?: string;
   releaseDate?: string | null;
   directors?: string[];
   backdrop?: string | null;
@@ -15,6 +16,9 @@ export interface Film {
 
 export const film = (key: string | undefined) =>
   (films as Record<string, Film | undefined>)[key ?? ""];
+
+export const filmTitle = (key: string | undefined, fallback: string) =>
+  film(key)?.titleFr ?? fallback;
 
 export const tmdbImage = (size: string, path: string) =>
   `https://image.tmdb.org/t/p/${size}${path}`;

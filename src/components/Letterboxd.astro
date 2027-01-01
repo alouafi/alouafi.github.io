@@ -1,7 +1,7 @@
 ---
 import { profile } from "../data/profile";
 import backlog from "../data/letterboxd-reviews.json";
-import { posterUrl } from "../lib/films";
+import { filmTitle, posterUrl } from "../lib/films";
 import {
   latestReviews,
   renderFilms,
@@ -35,7 +35,11 @@ const films = live.films;
 // Older reviews come from the Letterboxd export; see npm run import:reviews.
 const reviews = latestReviews([
   (backlog as ReviewSource[]).map((source) =>
-    toReview({ ...source, poster: posterUrl(source.slug, "w154") }),
+    toReview({
+      ...source,
+      displayTitle: filmTitle(source.slug, source.title),
+      poster: posterUrl(source.slug, "w154"),
+    }),
   ),
   live.reviews,
 ]);

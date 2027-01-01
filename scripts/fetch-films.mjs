@@ -62,10 +62,18 @@ const normalize = (title) =>
 
 const releaseYear = (movie) => movie.release_date?.slice(0, 4) ?? "";
 
+const nonLatin = /[^\u0000-ɏḀ-ỿ -⁯]/;
+
 const details = async (id, type) => {
-  const item = await tmdb(`/${type}/${id}`, {});
+  const [item, itemFr] = await Promise.all([
+    tmdb(`/${type}/${id}`, {}),
+    tmdb(`/${type}/${id}`, { language: "fr-FR" }),
+  ]);
+  const tmdbTitle = item.title ?? item.name;
+  const fr = itemFr.title ?? itemFr.name;
   return {
-    tmdbTitle: item.title ?? item.name,
+    tmdbTitle,
+    titleFr: fr && !nonLatin.test(fr) ? fr : tmdbTitle,
     releaseDate: item.release_date || item.first_air_date || null,
     backdrop: item.backdrop_path,
     poster: item.poster_path,
